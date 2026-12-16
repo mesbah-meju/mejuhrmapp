@@ -4,6 +4,7 @@ import 'package:iconsax/iconsax.dart';
 import 'package:auth_ui_app/common/widgets/app_page_header.dart';
 import 'package:auth_ui_app/services/notification_engine_service.dart';
 import 'package:auth_ui_app/utils/helpers/helper_functions.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 class NotificationsScreen extends StatefulWidget {
   final VoidCallback? onBack;
@@ -68,7 +69,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 ChoiceChip(
                   label: Text("All (${_notifications.length})"),
                   selected: !_showUnreadOnly,
-                  selectedColor: const Color(0xFF2563EB),
+                  selectedColor: AppColors.primary,
                   labelStyle: TextStyle(
                     color: !_showUnreadOnly ? Colors.white : const Color(0xFF475569),
                     fontSize: 12,
@@ -80,7 +81,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 ChoiceChip(
                   label: Text("Unread (${NotificationEngineService.instance.getUnreadCount()})"),
                   selected: _showUnreadOnly,
-                  selectedColor: const Color(0xFF2563EB),
+                  selectedColor: AppColors.primary,
                   labelStyle: TextStyle(
                     color: _showUnreadOnly ? Colors.white : const Color(0xFF475569),
                     fontSize: 12,
@@ -157,7 +158,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                 width: 8,
                 height: 8,
                 decoration: const BoxDecoration(
-                  color: Color(0xFF2563EB),
+                  color: AppColors.primary,
                   shape: BoxShape.circle,
                 ),
               )

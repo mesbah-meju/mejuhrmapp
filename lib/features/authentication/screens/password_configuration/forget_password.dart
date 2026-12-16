@@ -5,9 +5,10 @@ import 'package:iconsax/iconsax.dart';
 
 import 'package:auth_ui_app/common/widgets/appbar/appbar.dart';
 import 'package:auth_ui_app/features/authentication/controllers/forget_password_controller.dart';
-import 'package:auth_ui_app/utils/constants/image_strings.dart';
+import 'package:auth_ui_app/features/authentication/screens/login/widgets/login_header.dart';
 import 'package:auth_ui_app/utils/validators/validation.dart';
 import '../login/login.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 class ForgetPasswordScreen extends StatelessWidget {
   const ForgetPasswordScreen({super.key});
@@ -36,77 +37,8 @@ class ForgetPasswordScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // 1. BRAND LOGO & TAGLINE (MATCHING LOGIN HEADER)
-              Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(16),
-                        boxShadow: [
-                          BoxShadow(
-                            color: const Color(0xFF059669).withValues(alpha: 0.12),
-                            blurRadius: 14,
-                            offset: const Offset(0, 4),
-                          ),
-                        ],
-                      ),
-                      child: Image.asset(
-                        TImages.mejuHrmIcon,
-                        width: 58,
-                        height: 58,
-                        fit: BoxFit.contain,
-                        errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    Image.asset(
-                      TImages.mejuHrmLogo,
-                      width: 175,
-                      fit: BoxFit.contain,
-                      errorBuilder: (context, error, stackTrace) {
-                        return RichText(
-                          textAlign: TextAlign.center,
-                          text: const TextSpan(
-                            children: [
-                              TextSpan(
-                                text: "meju",
-                                style: TextStyle(
-                                  fontSize: 24,
-                                  fontWeight: FontWeight.bold,
-                                  color: Color(0xFF059669),
-                                  letterSpacing: -0.5,
-                                ),
-                              ),
-                              TextSpan(
-                                text: "HRM",
-                                style: TextStyle(
-                                  fontSize: 24,
-                                  fontWeight: FontWeight.w900,
-                                  color: Color(0xFF0F172A),
-                                  letterSpacing: -0.5,
-                                ),
-                              ),
-                            ],
-                          ),
-                        );
-                      },
-                    ),
-                    const SizedBox(height: 4),
-                    const Text(
-                      "SALES • TRACK • GROWTH",
-                      style: TextStyle(
-                        fontSize: 8.5,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 2.0,
-                        color: Color(0xFF64748B),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 24),
+              // 1. BRAND LOGO & TAGLINE (shared with the login screen)
+              const TLoginHeader(),
 
               // 3. STAFF vs MANAGER PORTAL MODE SELECTOR (MATCHING LOGIN FORM)
               Obx(
@@ -144,7 +76,7 @@ class ForgetPasswordScreen extends StatelessWidget {
                                   Iconsax.user,
                                   size: 15,
                                   color: controller.selectedPortal.value == 'staff'
-                                      ? const Color(0xFF059669)
+                                      ? AppColors.primary
                                       : const Color(0xFF64748B),
                                 ),
                                 const SizedBox(width: 6),
@@ -154,7 +86,7 @@ class ForgetPasswordScreen extends StatelessWidget {
                                     fontSize: 12,
                                     fontWeight: FontWeight.bold,
                                     color: controller.selectedPortal.value == 'staff'
-                                        ? const Color(0xFF059669)
+                                        ? AppColors.primary
                                         : const Color(0xFF64748B),
                                   ),
                                 ),
@@ -188,7 +120,7 @@ class ForgetPasswordScreen extends StatelessWidget {
                                   Iconsax.user_octagon,
                                   size: 15,
                                   color: controller.selectedPortal.value == 'manager'
-                                      ? const Color(0xFF059669)
+                                      ? AppColors.primary
                                       : const Color(0xFF64748B),
                                 ),
                                 const SizedBox(width: 6),
@@ -198,7 +130,7 @@ class ForgetPasswordScreen extends StatelessWidget {
                                     fontSize: 12,
                                     fontWeight: FontWeight.bold,
                                     color: controller.selectedPortal.value == 'manager'
-                                        ? const Color(0xFF059669)
+                                        ? AppColors.primary
                                         : const Color(0xFF64748B),
                                   ),
                                 ),
@@ -228,7 +160,7 @@ class ForgetPasswordScreen extends StatelessWidget {
                       Icon(
                         isManager ? Iconsax.shield_tick : Iconsax.info_circle,
                         size: 14,
-                        color: const Color(0xFF059669),
+                        color: AppColors.primary,
                       ),
                       const SizedBox(width: 6),
                       Expanded(
@@ -307,7 +239,7 @@ class ForgetPasswordScreen extends StatelessWidget {
                     labelText: "Email Address",
                     hintText: "Enter your registered email",
                     hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
-                    prefixIcon: const Icon(Iconsax.direct_right, color: Color(0xFF059669), size: 19),
+                    prefixIcon: const Icon(Iconsax.direct_right, color: AppColors.primary, size: 19),
                     filled: true,
                     fillColor: const Color(0xFFF8FAFC),
                     contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
@@ -321,7 +253,7 @@ class ForgetPasswordScreen extends StatelessWidget {
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(14),
-                      borderSide: const BorderSide(color: Color(0xFF059669), width: 1.5),
+                      borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
                     ),
                   ),
                 ),
@@ -336,7 +268,7 @@ class ForgetPasswordScreen extends StatelessWidget {
                   height: 48,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF059669),
+                      backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
                       elevation: 0,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
@@ -362,13 +294,13 @@ class ForgetPasswordScreen extends StatelessWidget {
               Center(
                 child: TextButton.icon(
                   onPressed: () => Get.offAll(() => const LoginScreen()),
-                  icon: const Icon(Icons.arrow_back_rounded, size: 15, color: Color(0xFF059669)),
+                  icon: const Icon(Icons.arrow_back_rounded, size: 15, color: AppColors.primary),
                   label: const Text(
                     "Back to Login",
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
-                      color: Color(0xFF059669),
+                      color: AppColors.primary,
                     ),
                   ),
                 ),

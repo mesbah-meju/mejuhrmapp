@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:auth_ui_app/core/branding/branding.dart';
+
 // ============================================================================
 // HRM APP DESIGN SYSTEM
 // Central design tokens used across ALL screens for visual consistency.
@@ -25,11 +27,14 @@ class AppColors {
   static const Color textMuted = Color(0xFF94A3B8);
   static const Color textPlaceholder = Color(0xFFCBD5E1);
 
-  // Primary (Blue) — actions, navigation selected, in-progress
-  static const Color primary = Color(0xFF2563EB);
-  static const Color primaryLight = Color(0xFFEFF6FF);
-  static const Color primaryMid = Color(0xFFBFDBFE);
-  static const Color primaryDark = Color(0xFF1D4ED8);
+  // Primary (Perfylo brand green) — actions, navigation selected, in-progress.
+  // Sourced from BrandColors so the whole UI follows the brand palette.
+  static const Color primary = BrandColors.primary;
+  static const Color primaryLight = BrandColors.primaryLight;
+  static const Color primaryMid = BrandColors.primaryMid;
+  static const Color primaryDark = BrandColors.primaryDark;
+  static const Color primaryDeep = BrandColors.primaryDeep;
+  static const Color primaryBright = BrandColors.primaryBright;
 
   // Green — success, achieved, present, paid, valid
   static const Color success = Color(0xFF059669);
@@ -55,7 +60,7 @@ class AppColors {
   static const Color neutralLight = Color(0xFFF8FAFC);
 
   // Nav
-  static const Color navActive = Color(0xFF2563EB);
+  static const Color navActive = BrandColors.primary;
   static const Color navInactive = Color(0xFF94A3B8);
 }
 
@@ -105,7 +110,7 @@ class AppRadius {
 class AppTextStyles {
   AppTextStyles._();
 
-  static const String fontFamily = 'Inter';
+  static const String fontFamily = AppBrand.fontFamily;
 
   // Heading styles
   static const TextStyle pageTitle = TextStyle(
@@ -226,7 +231,7 @@ class AppDecorations {
       gradient: const LinearGradient(
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
-        colors: [Color(0xFF1D4ED8), Color(0xFF2563EB), Color(0xFF3B82F6)],
+        colors: [BrandColors.primaryDark, BrandColors.primary, BrandColors.primaryBright],
       ),
       borderRadius: BorderRadius.circular(AppRadius.xl),
       boxShadow: [

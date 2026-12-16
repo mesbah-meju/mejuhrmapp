@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 /// Data class representing a single tab item in [CustomSegmentedTabBar]
 class SegmentTab {
@@ -78,7 +79,7 @@ class CustomSegmentedTabBar extends StatefulWidget implements PreferredSizeWidge
     this.onTabChanged,
     this.backgroundColor = const Color(0xFFF1F5F9),
     this.activeTabColor = Colors.white,
-    this.activeTextColor = const Color(0xFF2563EB),
+    this.activeTextColor = AppColors.primary,
     this.inactiveTextColor = const Color(0xFF64748B),
     this.borderColor = const Color(0xFFE2E8F0),
     this.borderRadius = 14.0,
@@ -99,7 +100,7 @@ class CustomSegmentedTabBar extends StatefulWidget implements PreferredSizeWidge
     ValueChanged<int>? onTabChanged,
     Color backgroundColor = const Color(0xFFF1F5F9),
     Color activeTabColor = Colors.white,
-    Color activeTextColor = const Color(0xFF2563EB),
+    Color activeTextColor = AppColors.primary,
     Color inactiveTextColor = const Color(0xFF64748B),
     double height = 46.0,
     EdgeInsetsGeometry margin = const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -398,7 +399,7 @@ class CustomSegmentedControl<T> extends StatelessWidget {
     required this.onValueChanged,
     this.backgroundColor = const Color(0xFFF1F5F9),
     this.activeTabColor = Colors.white,
-    this.activeTextColor = const Color(0xFF2563EB),
+    this.activeTextColor = AppColors.primary,
     this.inactiveTextColor = const Color(0xFF64748B),
     this.borderColor = const Color(0xFFE2E8F0),
     this.borderRadius = 14.0,

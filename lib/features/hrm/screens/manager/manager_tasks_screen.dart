@@ -7,6 +7,7 @@ import 'package:auth_ui_app/common/widgets/form_fields/form_fields.dart';
 import 'package:auth_ui_app/features/hrm/controllers/controllers.dart';
 import 'package:auth_ui_app/features/hrm/models/manager_models.dart';
 import 'package:auth_ui_app/features/hrm/models/task_model.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 class ManagerTasksScreen extends StatefulWidget {
   final VoidCallback? onBack;
@@ -43,7 +44,7 @@ class _ManagerTasksScreenState extends State<ManagerTasksScreen> with SingleTick
       backgroundColor: const Color(0xFFF8FAFC),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _showCreateBranchTaskModal(context),
-        backgroundColor: const Color(0xFF2563EB),
+        backgroundColor: AppColors.primary,
         icon: const Icon(Icons.add_task_rounded, color: Colors.white),
         label: const Text("New Task", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
       ),
@@ -106,7 +107,7 @@ class _ManagerTasksScreenState extends State<ManagerTasksScreen> with SingleTick
   Widget _buildSubmissionsTab() {
     return RefreshIndicator(
       onRefresh: () => controller.fetchCompletions(),
-      color: const Color(0xFF2563EB),
+      color: AppColors.primary,
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 90),
@@ -125,7 +126,7 @@ class _ManagerTasksScreenState extends State<ManagerTasksScreen> with SingleTick
                 const Center(
                   child: Padding(
                     padding: EdgeInsets.symmetric(vertical: 40),
-                    child: CircularProgressIndicator(color: Color(0xFF2563EB)),
+                    child: CircularProgressIndicator(color: AppColors.primary),
                   ),
                 )
               else if (completions.isEmpty)
@@ -198,7 +199,7 @@ class _ManagerTasksScreenState extends State<ManagerTasksScreen> with SingleTick
               onSelected: (selected) {
                 if (selected) controller.setStatusFilter(filter);
               },
-              selectedColor: const Color(0xFF2563EB),
+              selectedColor: AppColors.primary,
               labelStyle: TextStyle(
                 fontSize: 12,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
@@ -208,7 +209,7 @@ class _ManagerTasksScreenState extends State<ManagerTasksScreen> with SingleTick
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(20),
                 side: BorderSide(
-                  color: isSelected ? const Color(0xFF2563EB) : const Color(0xFFE2E8F0),
+                  color: isSelected ? AppColors.primary : const Color(0xFFE2E8F0),
                 ),
               ),
             ),
@@ -282,10 +283,10 @@ class _ManagerTasksScreenState extends State<ManagerTasksScreen> with SingleTick
                 children: [
                   CircleAvatar(
                     radius: 16,
-                    backgroundColor: const Color(0xFFEFF6FF),
+                    backgroundColor: AppColors.primaryLight,
                     child: Text(
                       item.employeeName.isNotEmpty ? item.employeeName[0] : 'S',
-                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF2563EB)),
+                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.primary),
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -331,7 +332,7 @@ class _ManagerTasksScreenState extends State<ManagerTasksScreen> with SingleTick
             const SizedBox(height: 6),
             Text(
               "Manager Feedback: ${item.managerComment}",
-              style: const TextStyle(fontSize: 11, fontStyle: FontStyle.italic, color: Color(0xFF2563EB)),
+              style: const TextStyle(fontSize: 11, fontStyle: FontStyle.italic, color: AppColors.primary),
             ),
           ],
 
@@ -436,7 +437,7 @@ class _ManagerTasksScreenState extends State<ManagerTasksScreen> with SingleTick
         return const Center(
           child: Padding(
             padding: EdgeInsets.all(40),
-            child: CircularProgressIndicator(color: Color(0xFF2563EB)),
+            child: CircularProgressIndicator(color: AppColors.primary),
           ),
         );
       }
@@ -466,7 +467,7 @@ class _ManagerTasksScreenState extends State<ManagerTasksScreen> with SingleTick
 
       return RefreshIndicator(
         onRefresh: () => controller.fetchBranchTasks(),
-        color: const Color(0xFF2563EB),
+        color: AppColors.primary,
         child: ListView.separated(
           physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 90),
@@ -545,8 +546,8 @@ class _ManagerTasksScreenState extends State<ManagerTasksScreen> with SingleTick
             children: [
               TextButton.icon(
                 style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4), minimumSize: Size.zero),
-                icon: const Icon(Iconsax.edit_2, size: 14, color: Color(0xFF2563EB)),
-                label: const Text("Edit", style: TextStyle(fontSize: 11, color: Color(0xFF2563EB), fontWeight: FontWeight.bold)),
+                icon: const Icon(Iconsax.edit_2, size: 14, color: AppColors.primary),
+                label: const Text("Edit", style: TextStyle(fontSize: 11, color: AppColors.primary, fontWeight: FontWeight.bold)),
                 onPressed: () => _showEditBranchTaskModal(context, task),
               ),
               const SizedBox(width: 8),
@@ -694,10 +695,10 @@ class _ManagerTasksScreenState extends State<ManagerTasksScreen> with SingleTick
                       Container(
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFEFF6FF),
+                          color: AppColors.primaryLight,
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: const Icon(Icons.edit_note, color: Color(0xFF2563EB), size: 18),
+                        child: const Icon(Icons.edit_note, color: AppColors.primary, size: 18),
                       ),
                       const SizedBox(width: 10),
                       const Text("Edit Branch Task", style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold)),
@@ -788,7 +789,7 @@ class _ManagerTasksScreenState extends State<ManagerTasksScreen> with SingleTick
   Widget _buildAnalyticsTab() {
     return RefreshIndicator(
       onRefresh: () => controller.fetchReport(),
-      color: const Color(0xFF2563EB),
+      color: AppColors.primary,
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 90),
@@ -797,7 +798,7 @@ class _ManagerTasksScreenState extends State<ManagerTasksScreen> with SingleTick
             return const Center(
               child: Padding(
                 padding: EdgeInsets.symmetric(vertical: 60),
-                child: CircularProgressIndicator(color: Color(0xFF2563EB)),
+                child: CircularProgressIndicator(color: AppColors.primary),
               ),
             );
           }
@@ -881,7 +882,7 @@ class _ManagerTasksScreenState extends State<ManagerTasksScreen> with SingleTick
           ),
           Row(
             children: [
-              const Icon(Iconsax.calendar_1, size: 16, color: Color(0xFF2563EB)),
+              const Icon(Iconsax.calendar_1, size: 16, color: AppColors.primary),
               const SizedBox(width: 8),
               Text(
                 monthName,
@@ -932,12 +933,12 @@ class _ManagerTasksScreenState extends State<ManagerTasksScreen> with SingleTick
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEFF6FF),
+                  color: AppColors.primaryLight,
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
                   "${summary.totalEmployeesMonitored} Staff Monitored",
-                  style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: Color(0xFF2563EB)),
+                  style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: AppColors.primary),
                 ),
               ),
             ],
@@ -945,7 +946,7 @@ class _ManagerTasksScreenState extends State<ManagerTasksScreen> with SingleTick
           const SizedBox(height: 12),
           Row(
             children: [
-              _buildReportStatBox("Completions", "${summary.totalCompletions}", const Color(0xFF2563EB), const Color(0xFFEFF6FF)),
+              _buildReportStatBox("Completions", "${summary.totalCompletions}", AppColors.primary, AppColors.primaryLight),
               const SizedBox(width: 8),
               _buildReportStatBox("Approved", "${summary.totalApproved}", const Color(0xFF059669), const Color(0xFFDCFCE7)),
               const SizedBox(width: 8),
@@ -1031,10 +1032,10 @@ class _ManagerTasksScreenState extends State<ManagerTasksScreen> with SingleTick
                 children: [
                   CircleAvatar(
                     radius: 16,
-                    backgroundColor: const Color(0xFFEFF6FF),
+                    backgroundColor: AppColors.primaryLight,
                     child: Text(
                       emp.name.isNotEmpty ? emp.name[0] : 'E',
-                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF2563EB)),
+                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.primary),
                     ),
                   ),
                   const SizedBox(width: 8),

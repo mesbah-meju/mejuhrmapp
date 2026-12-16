@@ -11,6 +11,7 @@ import 'package:auth_ui_app/features/hrm/controllers/controllers.dart';
 import 'package:auth_ui_app/features/hrm/models/attendance_model.dart';
 import 'package:auth_ui_app/features/hrm/models/auth_response_model.dart';
 import 'package:auth_ui_app/services/sync_controller.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 class AttendanceScreen extends StatefulWidget {
   final VoidCallback? onBackToDashboard;
@@ -71,7 +72,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
   Widget _buildTodayTab() {
     return RefreshIndicator(
       onRefresh: controller.refreshAll,
-      color: const Color(0xFF2563EB),
+      color: AppColors.primary,
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
@@ -232,10 +233,10 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
               Container(
                 padding: const EdgeInsets.all(7),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEFF6FF),
+                  color: AppColors.primaryLight,
                   borderRadius: BorderRadius.circular(9),
                 ),
-                child: const Icon(Iconsax.calendar_1, size: 16, color: Color(0xFF2563EB)),
+                child: const Icon(Iconsax.calendar_1, size: 16, color: AppColors.primary),
               ),
               const SizedBox(width: 10),
               const Text(
@@ -259,10 +260,10 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEFF6FF),
+                  color: AppColors.primaryLight,
                   borderRadius: BorderRadius.circular(9),
                 ),
-                child: const Icon(Iconsax.clock, size: 16, color: Color(0xFF2563EB)),
+                child: const Icon(Iconsax.clock, size: 16, color: AppColors.primary),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -549,7 +550,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                   label: "Total Duration",
                   value: status?.totalHours ?? "0.00 hours",
                   icon: Iconsax.timer,
-                  iconColor: const Color(0xFF2563EB),
+                  iconColor: AppColors.primary,
                 ),
               ),
             ],
@@ -699,7 +700,7 @@ class _AttendanceHistoryScreenState extends State<AttendanceHistoryScreen> {
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
-                color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF64748B),
+                color: isSelected ? AppColors.primary : const Color(0xFF64748B),
               ),
             ),
           ),
@@ -714,7 +715,7 @@ class _AttendanceHistoryScreenState extends State<AttendanceHistoryScreen> {
   Widget _buildHistoryTab() {
     return RefreshIndicator(
       onRefresh: () => controller.fetchHistory(),
-      color: const Color(0xFF2563EB),
+      color: AppColors.primary,
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
@@ -764,7 +765,7 @@ class _AttendanceHistoryScreenState extends State<AttendanceHistoryScreen> {
   Widget _buildReportTab() {
     return RefreshIndicator(
       onRefresh: () => controller.fetchStaffReport(),
-      color: const Color(0xFF2563EB),
+      color: AppColors.primary,
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
@@ -851,11 +852,11 @@ class _AttendanceHistoryScreenState extends State<AttendanceHistoryScreen> {
             width: 46,
             height: 46,
             decoration: BoxDecoration(
-              color: const Color(0xFFEFF6FF),
+              color: AppColors.primaryLight,
               borderRadius: BorderRadius.circular(14),
             ),
             child: const Center(
-              child: Icon(Iconsax.user, color: Color(0xFF2563EB), size: 22),
+              child: Icon(Iconsax.user, color: AppColors.primary, size: 22),
             ),
           ),
           const SizedBox(width: 14),
@@ -907,7 +908,7 @@ class _AttendanceHistoryScreenState extends State<AttendanceHistoryScreen> {
     final rate = summary.attendancePercentage;
     final Color rateColor = rate >= 95
         ? const Color(0xFF059669)
-        : (rate >= 80 ? const Color(0xFF2563EB) : const Color(0xFFD97706));
+        : (rate >= 80 ? AppColors.primary : const Color(0xFFD97706));
 
     return Container(
       padding: const EdgeInsets.all(16),
@@ -970,8 +971,8 @@ class _AttendanceHistoryScreenState extends State<AttendanceHistoryScreen> {
             value: "${summary.workedHours.toStringAsFixed(1)}h",
             subtext: "of ${summary.scheduledHours.toStringAsFixed(0)}h scheduled",
             icon: Iconsax.clock,
-            color: const Color(0xFF2563EB),
-            bgColor: const Color(0xFFEFF6FF),
+            color: AppColors.primary,
+            bgColor: AppColors.primaryLight,
           ),
         ),
         const SizedBox(width: 10),
@@ -1154,7 +1155,7 @@ class _AttendanceHistoryScreenState extends State<AttendanceHistoryScreen> {
                 ),
                 Text(
                   "${item.workedHours.toStringAsFixed(1)}h worked",
-                  style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: Color(0xFF2563EB)),
+                  style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w800, color: AppColors.primary),
                 ),
               ],
             ),
@@ -1227,7 +1228,7 @@ class _AttendanceHistoryScreenState extends State<AttendanceHistoryScreen> {
           ),
           Row(
             children: [
-              const Icon(Iconsax.calendar_2, size: 18, color: Color(0xFF2563EB)),
+              const Icon(Iconsax.calendar_2, size: 18, color: AppColors.primary),
               const SizedBox(width: 8),
               Text(
                 monthName,
@@ -1295,7 +1296,7 @@ class _AttendanceHistoryScreenState extends State<AttendanceHistoryScreen> {
               child: _buildSummaryStatItem(
                 label: "Total Worked",
                 count: "${summary.totalWorkedHours.toStringAsFixed(1)}h",
-                color: const Color(0xFF2563EB),
+                color: AppColors.primary,
                 bgColor: const Color(0xFFDBEAFE),
                 icon: Iconsax.timer_1,
               ),
@@ -1369,7 +1370,7 @@ class _AttendanceHistoryScreenState extends State<AttendanceHistoryScreen> {
               label: Text(f),
               selected: isSelected,
               onSelected: (_) => controller.setFilter(f),
-              selectedColor: const Color(0xFF2563EB),
+              selectedColor: AppColors.primary,
               backgroundColor: Colors.white,
               labelStyle: TextStyle(
                 fontSize: 11.5,
@@ -1378,7 +1379,7 @@ class _AttendanceHistoryScreenState extends State<AttendanceHistoryScreen> {
               ),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
-                side: BorderSide(color: isSelected ? const Color(0xFF2563EB) : const Color(0xFFE2E8F0)),
+                side: BorderSide(color: isSelected ? AppColors.primary : const Color(0xFFE2E8F0)),
               ),
             ),
           );
@@ -1426,7 +1427,7 @@ class _AttendanceHistoryScreenState extends State<AttendanceHistoryScreen> {
             children: [
               Row(
                 children: [
-                  const Icon(Iconsax.calendar_1, size: 16, color: Color(0xFF2563EB)),
+                  const Icon(Iconsax.calendar_1, size: 16, color: AppColors.primary),
                   const SizedBox(width: 8),
                   Text(
                     formattedDate,
@@ -1499,7 +1500,7 @@ class _AttendanceHistoryScreenState extends State<AttendanceHistoryScreen> {
                     const SizedBox(height: 2),
                     Text(
                       record.totalHours,
-                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: Color(0xFF2563EB)),
+                      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: AppColors.primary),
                     ),
                     if (record.overtimeHoursNumeric > 0)
                       Text(

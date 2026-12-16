@@ -1,11 +1,11 @@
 {
-    "name": "auth_ui_app",
-    "short_name": "auth_ui_app",
+    "name": "Perfylo",
+    "short_name": "Perfylo",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#FFFFFF",
+    "theme_color": "#026436",
+    "description": "Perfylo - modern HRM, workforce management and employee performance platform.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

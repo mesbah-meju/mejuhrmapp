@@ -17,6 +17,7 @@ import 'package:auth_ui_app/features/hrm/screens/manager/manager_team_screen.dar
 import 'package:auth_ui_app/services/auth_service.dart';
 import 'package:auth_ui_app/services/notification_engine_service.dart';
 import 'package:auth_ui_app/services/payroll_service.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 class ManagerDashboardScreen extends StatefulWidget {
   final VoidCallback? onSwitchToStaffMode;
@@ -120,7 +121,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
 
     return RefreshIndicator(
       onRefresh: () => dashboardController.refreshAllDashboardData(),
-      color: const Color(0xFF2563EB),
+      color: AppColors.primary,
       child: Column(
         children: [
           // 1. EXECUTIVE TOP APP BAR & PROFILE HEADER
@@ -168,14 +169,14 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                         style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: Size.zero),
                         child: const Text(
                           "View Full Directory →",
-                          style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Color(0xFF2563EB)),
+                          style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.primary),
                         ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 8),
                   _buildTeamMemberCard("Alex Rahman", "Sales Executive", "Active", "BDT 40,000", const Color(0xFF059669)),
-                  _buildTeamMemberCard("Sarah Khan", "Sales Executive", "Active", "BDT 35,000", const Color(0xFF2563EB)),
+                  _buildTeamMemberCard("Sarah Khan", "Sales Executive", "Active", "BDT 35,000", AppColors.primary),
                   _buildTeamMemberCard("Tanvir Ahmed", "Business Analyst", "Active", "BDT 45,000", const Color(0xFF7C3AED)),
                   const SizedBox(height: 16),
                 ],
@@ -208,7 +209,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
               children: [
                 CircleAvatar(
                   radius: 20,
-                  backgroundColor: const Color(0xFF2563EB),
+                  backgroundColor: AppColors.primary,
                   child: Text(
                     userName.isNotEmpty ? userName[0] : "M",
                     style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.white),
@@ -226,8 +227,8 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                       children: [
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                          decoration: BoxDecoration(color: const Color(0xFFEFF6FF), borderRadius: BorderRadius.circular(4)),
-                          child: Text(userRole, style: const TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: Color(0xFF2563EB))),
+                          decoration: BoxDecoration(color: AppColors.primaryLight, borderRadius: BorderRadius.circular(4)),
+                          child: Text(userRole, style: const TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: AppColors.primary)),
                         ),
                         const SizedBox(width: 8),
                         Text(dateStr, style: const TextStyle(fontSize: 11, color: Color(0xFF64748B))),
@@ -244,7 +245,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
               const GlobalSyncIndicator(),
               const SizedBox(width: 4),
               IconButton(
-                icon: const Icon(Icons.refresh_rounded, color: Color(0xFF2563EB), size: 22),
+                icon: const Icon(Icons.refresh_rounded, color: AppColors.primary, size: 22),
                 tooltip: "Refresh Dashboard",
                 onPressed: () => dashboardController.refreshAllDashboardData(),
               ),
@@ -299,9 +300,9 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
             value: "$activeStaff Active",
             subtitle: "Employees Onboarded",
             icon: Iconsax.people,
-            accentColor: const Color(0xFF2563EB),
-            bgColor: const Color(0xFFEFF6FF),
-            borderColor: const Color(0xFFBFDBFE),
+            accentColor: AppColors.primary,
+            bgColor: AppColors.primaryLight,
+            borderColor: AppColors.primaryMid,
             onTap: () => setState(() => _currentNavIndex = 1),
           ),
           _buildKpiCard(
@@ -462,8 +463,8 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
             ),
             const Row(
               children: [
-                Text("Review", style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Color(0xFF2563EB))),
-                Icon(Icons.arrow_forward_ios, size: 10, color: Color(0xFF2563EB)),
+                Text("Review", style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.primary)),
+                Icon(Icons.arrow_forward_ios, size: 10, color: AppColors.primary),
               ],
             ),
           ],
@@ -489,7 +490,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
         mainAxisSpacing: 10,
         childAspectRatio: 1.05,
         children: [
-          _buildHubTile("1. Staff Directory", Iconsax.people, const Color(0xFF2563EB), const Color(0xFFEFF6FF), () => setState(() => _currentNavIndex = 1)),
+          _buildHubTile("1. Staff Directory", Iconsax.people, AppColors.primary, AppColors.primaryLight, () => setState(() => _currentNavIndex = 1)),
           _buildHubTile("2. Attendance", Iconsax.calendar_tick, const Color(0xFF059669), const Color(0xFFECFDF5), () => setState(() => _currentNavIndex = 2)),
           _buildHubTile("3. Leave Approvals", Iconsax.verify, const Color(0xFF7C3AED), const Color(0xFFFAF5FF), () => setState(() => _currentNavIndex = 3), badgeCount: pendingLeaves),
           _buildHubTile("4. Daily Tasks", Iconsax.task_square, const Color(0xFF0284C7), const Color(0xFFF0F9FF), () => setState(() => _currentNavIndex = 6), badgeCount: pendingTasks),
@@ -573,7 +574,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
               const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text("PERFORMLY SALES PERFORMANCE", style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Color(0xFF94A3B8), letterSpacing: 0.5)),
+                  Text("SALES PERFORMANCE", style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Color(0xFF94A3B8), letterSpacing: 0.5)),
                   SizedBox(height: 2),
                   Text("Team Sales Overview", style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Colors.white)),
                 ],
@@ -582,7 +583,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                 onTap: () => setState(() => _currentNavIndex = 4),
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                  decoration: BoxDecoration(color: const Color(0xFF2563EB), borderRadius: BorderRadius.circular(6)),
+                  decoration: BoxDecoration(color: AppColors.primary, borderRadius: BorderRadius.circular(6)),
                   child: const Text("Manage Targets →", style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Colors.white)),
                 ),
               ),
@@ -621,7 +622,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
                 CircleAvatar(
                   radius: 18,
                   backgroundColor: const Color(0xFFDBEAFE),
-                  child: Text(name[0], style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: Color(0xFF2563EB))),
+                  child: Text(name[0], style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: AppColors.primary)),
                 ),
                 const SizedBox(width: 10),
                 Column(
@@ -702,7 +703,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
         curve: Curves.easeOut,
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFFEFF6FF) : Colors.transparent,
+          color: isSelected ? AppColors.primaryLight : Colors.transparent,
           borderRadius: BorderRadius.circular(14),
         ),
         child: Column(
@@ -714,7 +715,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
               backgroundColor: const Color(0xFFEF4444),
               child: Icon(
                 isSelected ? activeIcon : inactiveIcon,
-                color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF94A3B8),
+                color: isSelected ? AppColors.primary : const Color(0xFF94A3B8),
                 size: 22,
               ),
             ),
@@ -723,7 +724,7 @@ class _ManagerDashboardScreenState extends State<ManagerDashboardScreen> {
               duration: const Duration(milliseconds: 180),
               style: TextStyle(
                 fontSize: 10,
-                color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF94A3B8),
+                color: isSelected ? AppColors.primary : const Color(0xFF94A3B8),
                 fontWeight: isSelected ? FontWeight.w800 : FontWeight.w500,
               ),
               child: Text(label),

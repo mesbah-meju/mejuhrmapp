@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 
+import 'package:auth_ui_app/core/branding/brand_colors.dart';
+
 class TColors {
-  static const Color primary = Color(0xFF4b68ff);
+  static const Color primary = BrandColors.primary;
   static const Color secondary = Color(0xFFFFE24B);
-  static const Color accent = Color(0xFFb0c7ff);
+  static const Color accent = BrandColors.accent;
 
   static const Color textPrimary = Color(0xFF333333);
   static const Color textSecondary = Color(0xFF6C757D);
@@ -11,12 +13,12 @@ class TColors {
 
   static const Color light = Color(0xFFF6F6F6);
   static const Color dark = Color(0xFF272727);
-  static const Color primaryBackground = Color(0xFFF3F5FF);
+  static const Color primaryBackground = BrandColors.primaryLight;
 
   static const Color lightContainer = Color(0xFFF6F6F6);
   static Color darkContainer = TColors.white.withOpacity(0.1);
 
-  static const Color buttonPrimary = Color(0xFF4b68ff);
+  static const Color buttonPrimary = BrandColors.primary;
   static const Color buttonSecondary = Color(0xFF6C757D);
   static const Color buttonDisabled = Color(0xFFC4C4C4);
 

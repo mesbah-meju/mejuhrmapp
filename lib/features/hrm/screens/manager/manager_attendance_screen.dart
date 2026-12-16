@@ -7,6 +7,7 @@ import 'package:auth_ui_app/common/widgets/app_page_header.dart';
 import 'package:auth_ui_app/common/widgets/form_fields/form_fields.dart';
 import 'package:auth_ui_app/features/hrm/controllers/controllers.dart';
 import 'package:auth_ui_app/features/hrm/models/manager_models.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 class ManagerAttendanceScreen extends StatefulWidget {
   final VoidCallback? onBack;
@@ -49,7 +50,7 @@ class _ManagerAttendanceScreenState extends State<ManagerAttendanceScreen>
       backgroundColor: const Color(0xFFF8FAFC),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _showManualAttendanceSheet(context),
-        backgroundColor: const Color(0xFF2563EB),
+        backgroundColor: AppColors.primary,
         icon: const Icon(Icons.more_time_rounded, color: Colors.white),
         label: const Text("Manual Entry", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
       ),
@@ -77,9 +78,9 @@ class _ManagerAttendanceScreenState extends State<ManagerAttendanceScreen>
                 ),
                 child: TabBar(
                   controller: _tabController,
-                  labelColor: const Color(0xFF2563EB),
+                  labelColor: AppColors.primary,
                   unselectedLabelColor: const Color(0xFF64748B),
-                  indicatorColor: const Color(0xFF2563EB),
+                  indicatorColor: AppColors.primary,
                   indicatorWeight: 3,
                   labelStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
                   tabs: const [
@@ -119,7 +120,7 @@ class _ManagerAttendanceScreenState extends State<ManagerAttendanceScreen>
     return Obx(() {
       if (controller.isLoadingOverview.value && controller.overview.value == null) {
         return const Center(
-          child: CircularProgressIndicator(color: Color(0xFF2563EB)),
+          child: CircularProgressIndicator(color: AppColors.primary),
         );
       }
 
@@ -129,7 +130,7 @@ class _ManagerAttendanceScreenState extends State<ManagerAttendanceScreen>
 
       return RefreshIndicator(
         onRefresh: controller.fetchOverview,
-        color: const Color(0xFF2563EB),
+        color: AppColors.primary,
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 85),
@@ -140,17 +141,17 @@ class _ManagerAttendanceScreenState extends State<ManagerAttendanceScreen>
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEFF6FF),
+                  color: AppColors.primaryLight,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: const Color(0xFFBFDBFE)),
+                  border: Border.all(color: AppColors.primaryMid),
                 ),
                 child: Row(
                   children: [
-                    const Icon(Iconsax.calendar_1, size: 18, color: Color(0xFF2563EB)),
+                    const Icon(Iconsax.calendar_1, size: 18, color: AppColors.primary),
                     const SizedBox(width: 8),
                     Text(
                       "Overview for ${data?.date.isNotEmpty == true ? data!.date : controller.formattedDate}",
-                      style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: Color(0xFF1E3A8A)),
+                      style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: AppColors.primaryDeep),
                     ),
                     const Spacer(),
                     if (data?.isHoliday == true)
@@ -167,7 +168,7 @@ class _ManagerAttendanceScreenState extends State<ManagerAttendanceScreen>
               // KPI Counters Grid
               Row(
                 children: [
-                  _buildOverviewKpiCard("Staff", "${summary?.totalEmployees ?? 0}", Iconsax.people, const Color(0xFF2563EB), const Color(0xFFEFF6FF)),
+                  _buildOverviewKpiCard("Staff", "${summary?.totalEmployees ?? 0}", Iconsax.people, AppColors.primary, AppColors.primaryLight),
                   const SizedBox(width: 8),
                   _buildOverviewKpiCard("Clocked In", "${summary?.clockedInNow ?? 0}", Iconsax.timer_1, const Color(0xFF059669), const Color(0xFFDCFCE7)),
                   const SizedBox(width: 8),
@@ -264,12 +265,12 @@ class _ManagerAttendanceScreenState extends State<ManagerAttendanceScreen>
         children: [
           CircleAvatar(
             radius: 20,
-            backgroundColor: const Color(0xFFEFF6FF),
+            backgroundColor: AppColors.primaryLight,
             backgroundImage: (member.avatar != null && member.avatar!.startsWith('http'))
                 ? NetworkImage(member.avatar!)
                 : null,
             child: (member.avatar == null || !member.avatar!.startsWith('http'))
-                ? Text(member.name.isNotEmpty ? member.name[0].toUpperCase() : 'U', style: const TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF2563EB)))
+                ? Text(member.name.isNotEmpty ? member.name[0].toUpperCase() : 'U', style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.primary))
                 : null,
           ),
           const SizedBox(width: 12),
@@ -312,9 +313,9 @@ class _ManagerAttendanceScreenState extends State<ManagerAttendanceScreen>
                       const SizedBox(width: 8),
                     ],
                     if (member.totalHours > 0) ...[
-                      const Icon(Iconsax.timer_1, size: 12, color: Color(0xFF2563EB)),
+                      const Icon(Iconsax.timer_1, size: 12, color: AppColors.primary),
                       const SizedBox(width: 3),
-                      Text("${member.totalHours.toStringAsFixed(1)} hrs", style: const TextStyle(fontSize: 10.5, color: Color(0xFF2563EB), fontWeight: FontWeight.w600)),
+                      Text("${member.totalHours.toStringAsFixed(1)} hrs", style: const TextStyle(fontSize: 10.5, color: AppColors.primary, fontWeight: FontWeight.w600)),
                     ],
                   ],
                 ),
@@ -369,7 +370,7 @@ class _ManagerAttendanceScreenState extends State<ManagerAttendanceScreen>
               return const Center(
                 child: Padding(
                   padding: EdgeInsets.all(40),
-                  child: CircularProgressIndicator(color: Color(0xFF2563EB)),
+                  child: CircularProgressIndicator(color: AppColors.primary),
                 ),
               );
             }
@@ -400,7 +401,7 @@ class _ManagerAttendanceScreenState extends State<ManagerAttendanceScreen>
 
             return RefreshIndicator(
               onRefresh: () => controller.fetchAttendances(page: controller.currentPage.value),
-              color: const Color(0xFF2563EB),
+              color: AppColors.primary,
               child: ListView.separated(
                 physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 90),
@@ -470,7 +471,7 @@ class _ManagerAttendanceScreenState extends State<ManagerAttendanceScreen>
                 flex: 3,
                 child: Obx(() => CustomDatePickerField(
                       selectedDate: controller.selectedDate.value,
-                      prefixIcon: const Icon(Iconsax.calendar_1, size: 16, color: Color(0xFF2563EB)),
+                      prefixIcon: const Icon(Iconsax.calendar_1, size: 16, color: AppColors.primary),
                       onDateSelected: (picked) => controller.updateDate(picked),
                     )),
               ),
@@ -553,14 +554,14 @@ class _ManagerAttendanceScreenState extends State<ManagerAttendanceScreen>
                 children: [
                   CircleAvatar(
                     radius: 18,
-                    backgroundColor: const Color(0xFFEFF6FF),
+                    backgroundColor: AppColors.primaryLight,
                     backgroundImage: (item.employeeAvatar != null && item.employeeAvatar!.startsWith('http'))
                         ? NetworkImage(item.employeeAvatar!)
                         : null,
                     child: (item.employeeAvatar == null || !item.employeeAvatar!.startsWith('http'))
                         ? Text(
                             item.employeeName != null && item.employeeName!.isNotEmpty ? item.employeeName![0].toUpperCase() : 'E',
-                            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF2563EB)),
+                            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.primary),
                           )
                         : null,
                   ),
@@ -634,7 +635,7 @@ class _ManagerAttendanceScreenState extends State<ManagerAttendanceScreen>
                     const SizedBox(height: 2),
                     Text(
                       "${item.totalHours.toStringAsFixed(2)}h",
-                      style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.bold, color: Color(0xFF2563EB)),
+                      style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.bold, color: AppColors.primary),
                     ),
                   ],
                 ),
@@ -669,15 +670,15 @@ class _ManagerAttendanceScreenState extends State<ManagerAttendanceScreen>
               if (item.checkInLocation != null && item.checkInLocation!.isNotEmpty)
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                  decoration: BoxDecoration(color: const Color(0xFFEFF6FF), borderRadius: BorderRadius.circular(6)),
+                  decoration: BoxDecoration(color: AppColors.primaryLight, borderRadius: BorderRadius.circular(6)),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Iconsax.location, size: 10, color: Color(0xFF2563EB)),
+                      const Icon(Iconsax.location, size: 10, color: AppColors.primary),
                       const SizedBox(width: 3),
                       Text(
                         item.checkInLocation!,
-                        style: const TextStyle(fontSize: 10, color: Color(0xFF2563EB), fontWeight: FontWeight.w600),
+                        style: const TextStyle(fontSize: 10, color: AppColors.primary, fontWeight: FontWeight.w600),
                       ),
                     ],
                   ),
@@ -716,8 +717,8 @@ class _ManagerAttendanceScreenState extends State<ManagerAttendanceScreen>
                   minimumSize: Size.zero,
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
-                icon: const Icon(Iconsax.edit_2, size: 14, color: Color(0xFF2563EB)),
-                label: const Text("Edit Record", style: TextStyle(fontSize: 11, color: Color(0xFF2563EB), fontWeight: FontWeight.bold)),
+                icon: const Icon(Iconsax.edit_2, size: 14, color: AppColors.primary),
+                label: const Text("Edit Record", style: TextStyle(fontSize: 11, color: AppColors.primary, fontWeight: FontWeight.bold)),
                 onPressed: () => _showEditAttendanceDialog(context, item),
               ),
               const SizedBox(width: 8),
@@ -906,10 +907,10 @@ class _ManagerAttendanceScreenState extends State<ManagerAttendanceScreen>
               Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEFF6FF),
+                  color: AppColors.primaryLight,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: const Icon(Iconsax.edit, color: Color(0xFF2563EB), size: 18),
+                child: const Icon(Iconsax.edit, color: AppColors.primary, size: 18),
               ),
               const SizedBox(width: 10),
               Expanded(
@@ -1050,7 +1051,7 @@ class _ManagerAttendanceScreenState extends State<ManagerAttendanceScreen>
         return const Center(
           child: Padding(
             padding: EdgeInsets.all(40),
-            child: CircularProgressIndicator(color: Color(0xFF2563EB)),
+            child: CircularProgressIndicator(color: AppColors.primary),
           ),
         );
       }
@@ -1067,7 +1068,7 @@ class _ManagerAttendanceScreenState extends State<ManagerAttendanceScreen>
               const SizedBox(height: 8),
               ElevatedButton(
                 onPressed: () => controller.fetchReport(),
-                style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF2563EB)),
+                style: ElevatedButton.styleFrom(backgroundColor: AppColors.primary),
                 child: const Text("Generate Report", style: TextStyle(color: Colors.white)),
               ),
             ],
@@ -1113,7 +1114,7 @@ class _ManagerAttendanceScreenState extends State<ManagerAttendanceScreen>
             Row(
               children: [
                 Expanded(
-                  child: _buildReportMetricCard("Total Employees", "${overview.totalEmployees}", const Color(0xFF2563EB), const Color(0xFFEFF6FF)),
+                  child: _buildReportMetricCard("Total Employees", "${overview.totalEmployees}", AppColors.primary, AppColors.primaryLight),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
@@ -1162,10 +1163,10 @@ class _ManagerAttendanceScreenState extends State<ManagerAttendanceScreen>
                       children: [
                         CircleAvatar(
                           radius: 18,
-                          backgroundColor: const Color(0xFFEFF6FF),
+                          backgroundColor: AppColors.primaryLight,
                           child: Text(
                             emp.name.isNotEmpty ? emp.name[0] : "E",
-                            style: const TextStyle(color: Color(0xFF2563EB), fontWeight: FontWeight.bold),
+                            style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold),
                           ),
                         ),
                         const SizedBox(width: 10),

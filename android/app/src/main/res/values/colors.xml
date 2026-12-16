@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Adaptive launcher icon background (flat, OS applies the mask). -->
+    <color name="ic_launcher_background">#FFFFFF</color>
+    <!-- Native splash background (light). Matches BrandColors.backgroundLight. -->
+    <color name="splash_background">#FFFFFF</color>
+</resources>

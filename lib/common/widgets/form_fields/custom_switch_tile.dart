@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 /// A modern switch tile component with card styling, subtitle, and icons.
 class CustomSwitchTile extends StatelessWidget {
@@ -27,7 +28,7 @@ class CustomSwitchTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final effectiveActiveColor = activeColor ?? const Color(0xFF2563EB);
+    final effectiveActiveColor = activeColor ?? AppColors.primary;
 
     final tileContent = Padding(
       padding: contentPadding ??

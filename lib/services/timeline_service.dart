@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 class ActivityEvent {
   final String id;
@@ -89,7 +90,7 @@ class ActivityEvent {
   Color get color {
     switch (eventType) {
       case 'attendance.clock_in':
-        return const Color(0xFF2563EB); // Blue
+        return AppColors.primary; // Blue
       case 'attendance.clock_out':
         return const Color(0xFF64748B); // Slate
       case 'task.completed':

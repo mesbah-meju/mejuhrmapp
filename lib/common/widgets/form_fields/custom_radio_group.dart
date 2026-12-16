@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 class RadioOption<T> {
   final T value;
@@ -32,7 +33,7 @@ class CustomRadioGroup<T> extends StatelessWidget {
     required this.onChanged,
     this.direction = Axis.vertical,
     this.isCardStyle = true,
-    this.activeColor = const Color(0xFF2563EB),
+    this.activeColor = AppColors.primary,
   });
 
   @override

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 /// Item definition for CustomSelect
 class SelectOption<T> {
@@ -180,7 +181,7 @@ class CustomDropdownField<T> extends StatelessWidget {
                     color: hasError
                         ? const Color(0xFFEF4444)
                         : (state.value != null
-                            ? const Color(0xFF2563EB).withValues(alpha: 0.35)
+                            ? AppColors.primary.withValues(alpha: 0.35)
                             : const Color(0xFFE2E8F0)),
                     width: hasError ? 1.5 : 1,
                   ),
@@ -478,7 +479,7 @@ class _SelectSearchBottomSheetState<T> extends State<_SelectSearchBottomSheet<T>
                         final subtitle = widget.itemSubtitleBuilder?.call(item);
 
                         return Material(
-                          color: isSelected ? const Color(0xFFEFF6FF) : Colors.transparent,
+                          color: isSelected ? AppColors.primaryLight : Colors.transparent,
                           child: InkWell(
                             onTap: () => Navigator.pop(context, item),
                             child: Padding(
@@ -494,7 +495,7 @@ class _SelectSearchBottomSheetState<T> extends State<_SelectSearchBottomSheet<T>
                                         ? const Icon(
                                             Icons.check,
                                             size: 18,
-                                            color: Color(0xFF2563EB),
+                                            color: AppColors.primary,
                                           )
                                         : null,
                                   ),

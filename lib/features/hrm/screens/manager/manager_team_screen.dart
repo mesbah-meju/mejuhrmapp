@@ -7,6 +7,7 @@ import 'package:auth_ui_app/common/widgets/app_page_header.dart';
 import 'package:auth_ui_app/common/widgets/form_fields/form_fields.dart';
 import 'package:auth_ui_app/features/hrm/controllers/controllers.dart';
 import 'package:auth_ui_app/features/hrm/models/manager_models.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 class ManagerTeamScreen extends StatefulWidget {
   final VoidCallback? onBack;
@@ -44,7 +45,7 @@ class _ManagerTeamScreenState extends State<ManagerTeamScreen> with SingleTicker
       backgroundColor: const Color(0xFFF8FAFC),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _showAddEmployeeDialog(context),
-        backgroundColor: const Color(0xFF2563EB),
+        backgroundColor: AppColors.primary,
         icon: const Icon(Icons.add_rounded, color: Colors.white),
         label: const Text("Add Staff", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
       ),
@@ -140,7 +141,7 @@ class _ManagerTeamScreenState extends State<ManagerTeamScreen> with SingleTicker
                     sheetTitle: "Select Branch",
                     hintText: "All Branches",
                     searchPlaceholder: "Search branches...",
-                    prefixIcon: const Icon(Iconsax.building, size: 16, color: Color(0xFF2563EB)),
+                    prefixIcon: const Icon(Iconsax.building, size: 16, color: AppColors.primary),
                     items: branchList.map((b) => b.id).toList(),
                     itemLabelBuilder: (id) => branchList.firstWhere((b) => b.id == id, orElse: () => branchList.first).name,
                     onChanged: (val) => controller.filterByBranch(val == 0 ? null : val),
@@ -156,7 +157,7 @@ class _ManagerTeamScreenState extends State<ManagerTeamScreen> with SingleTicker
                     sheetTitle: "Select Department",
                     hintText: "All Depts",
                     searchPlaceholder: "Search departments...",
-                    prefixIcon: const Icon(Iconsax.hierarchy, size: 16, color: Color(0xFF2563EB)),
+                    prefixIcon: const Icon(Iconsax.hierarchy, size: 16, color: AppColors.primary),
                     items: deptList.map((d) => d.id).toList(),
                     itemLabelBuilder: (id) => deptList.firstWhere((d) => d.id == id, orElse: () => deptList.first).name,
                     onChanged: (val) => controller.filterByDepartment(val == 0 ? null : val),
@@ -179,7 +180,7 @@ class _ManagerTeamScreenState extends State<ManagerTeamScreen> with SingleTicker
         return const Center(
           child: Padding(
             padding: EdgeInsets.all(40),
-            child: CircularProgressIndicator(color: Color(0xFF2563EB)),
+            child: CircularProgressIndicator(color: AppColors.primary),
           ),
         );
       }
@@ -215,7 +216,7 @@ class _ManagerTeamScreenState extends State<ManagerTeamScreen> with SingleTicker
 
       return RefreshIndicator(
         onRefresh: () => controller.fetchEmployees(),
-        color: const Color(0xFF2563EB),
+        color: AppColors.primary,
         child: ListView.separated(
           physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 90),
@@ -302,7 +303,7 @@ class _ManagerTeamScreenState extends State<ManagerTeamScreen> with SingleTicker
                           const SizedBox(height: 2),
                           Text(
                             emp.designation?.name ?? emp.department?.name ?? "Staff",
-                            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: Color(0xFF2563EB)),
+                            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.primary),
                           ),
                           const SizedBox(height: 4),
 
@@ -369,8 +370,8 @@ class _ManagerTeamScreenState extends State<ManagerTeamScreen> with SingleTicker
                           minimumSize: Size.zero,
                           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                         ),
-                        icon: const Icon(Iconsax.edit_2, size: 13, color: Color(0xFF2563EB)),
-                        label: const Text("Edit", style: TextStyle(fontSize: 11, color: Color(0xFF2563EB), fontWeight: FontWeight.bold)),
+                        icon: const Icon(Iconsax.edit_2, size: 13, color: AppColors.primary),
+                        label: const Text("Edit", style: TextStyle(fontSize: 11, color: AppColors.primary, fontWeight: FontWeight.bold)),
                         onPressed: () => _showEditEmployeeDialog(context, emp),
                       ),
                       const SizedBox(width: 6),
@@ -436,8 +437,8 @@ class _ManagerTeamScreenState extends State<ManagerTeamScreen> with SingleTicker
 
   // Safe avatar builder handling 404s
   Widget _buildAvatarWidget(String? avatarUrl, String initials, bool isActive, {double radius = 22}) {
-    final bgColor = isActive ? const Color(0xFFEFF6FF) : const Color(0xFFFEE2E2);
-    final textColor = isActive ? const Color(0xFF2563EB) : const Color(0xFFDC2626);
+    final bgColor = isActive ? AppColors.primaryLight : const Color(0xFFFEE2E2);
+    final textColor = isActive ? AppColors.primary : const Color(0xFFDC2626);
 
     return Container(
       width: radius * 2,
@@ -525,7 +526,7 @@ class _ManagerTeamScreenState extends State<ManagerTeamScreen> with SingleTicker
                           ),
                           Text(
                             emp.designation?.name ?? emp.department?.name ?? "Staff Member",
-                            style: const TextStyle(fontSize: 12, color: Color(0xFF2563EB), fontWeight: FontWeight.w500),
+                            style: const TextStyle(fontSize: 12, color: AppColors.primary, fontWeight: FontWeight.w500),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -662,7 +663,7 @@ class _ManagerTeamScreenState extends State<ManagerTeamScreen> with SingleTicker
                             ),
                             child: Row(
                               children: [
-                                const Icon(Iconsax.document, size: 20, color: Color(0xFF2563EB)),
+                                const Icon(Iconsax.document, size: 20, color: AppColors.primary),
                                 const SizedBox(width: 10),
                                 Expanded(
                                   child: Column(
@@ -709,12 +710,12 @@ class _ManagerTeamScreenState extends State<ManagerTeamScreen> with SingleTicker
                 Expanded(
                   child: OutlinedButton.icon(
                     style: OutlinedButton.styleFrom(
-                      side: BorderSide(color: const Color(0xFF2563EB).withValues(alpha: 0.5)),
+                      side: BorderSide(color: AppColors.primary.withValues(alpha: 0.5)),
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                     ),
-                    icon: const Icon(Iconsax.edit, size: 16, color: Color(0xFF2563EB)),
-                    label: const Text("Edit Staff", style: TextStyle(color: Color(0xFF2563EB), fontWeight: FontWeight.bold)),
+                    icon: const Icon(Iconsax.edit, size: 16, color: AppColors.primary),
+                    label: const Text("Edit Staff", style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold)),
                     onPressed: () {
                       Navigator.pop(ctx);
                       _showEditEmployeeDialog(context, emp);
@@ -1168,12 +1169,12 @@ class _ManagerTeamScreenState extends State<ManagerTeamScreen> with SingleTicker
                     Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFEFF6FF),
+                        color: AppColors.primaryLight,
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Icon(
                         isEditing ? Iconsax.user_edit : Iconsax.user_add,
-                        color: const Color(0xFF2563EB),
+                        color: AppColors.primary,
                         size: 20,
                       ),
                     ),
@@ -1556,14 +1557,14 @@ class _ManagerTeamScreenState extends State<ManagerTeamScreen> with SingleTicker
                                   Container(
                                     padding: const EdgeInsets.all(4),
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFFEFF6FF),
+                                      color: AppColors.primaryLight,
                                       borderRadius: BorderRadius.circular(6),
-                                      border: Border.all(color: const Color(0xFFBFDBFE)),
+                                      border: Border.all(color: AppColors.primaryMid),
                                     ),
                                     child: Icon(
                                       isBankDetailsExpanded ? Icons.remove : Icons.add,
                                       size: 14,
-                                      color: const Color(0xFF2563EB),
+                                      color: AppColors.primary,
                                     ),
                                   ),
                                 ],

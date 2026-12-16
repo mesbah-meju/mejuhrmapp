@@ -6,6 +6,7 @@ import 'package:auth_ui_app/common/widgets/app_page_header.dart';
 import 'package:auth_ui_app/common/widgets/tabs/tabs.dart';
 import 'package:auth_ui_app/services/approval_service.dart';
 import 'package:auth_ui_app/utils/helpers/helper_functions.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 class ApprovalsScreen extends StatefulWidget {
   final VoidCallback? onBack;
@@ -123,7 +124,7 @@ class _ApprovalsScreenState extends State<ApprovalsScreen> with SingleTickerProv
         children: [
           const Row(
             children: [
-              Icon(Iconsax.calculator, size: 18, color: Color(0xFF2563EB)),
+              Icon(Iconsax.calculator, size: 18, color: AppColors.primary),
               SizedBox(width: 8),
               Text(
                 "Sales & Performance Financial State",
@@ -157,7 +158,7 @@ class _ApprovalsScreenState extends State<ApprovalsScreen> with SingleTickerProv
                   title: "ESTIMATED",
                   value: "BDT 83,000",
                   subtitle: "Official + Pending",
-                  color: const Color(0xFF2563EB),
+                  color: AppColors.primary,
                 ),
               ),
             ],
@@ -238,10 +239,10 @@ class _ApprovalsScreenState extends State<ApprovalsScreen> with SingleTickerProv
                 children: [
                   CircleAvatar(
                     radius: 14,
-                    backgroundColor: const Color(0xFFEFF6FF),
+                    backgroundColor: AppColors.primaryLight,
                     child: Text(
                       req.employeeName.substring(0, 1),
-                      style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Color(0xFF2563EB)),
+                      style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.primary),
                     ),
                   ),
                   const SizedBox(width: 8),

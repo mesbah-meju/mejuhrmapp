@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:auth_ui_app/features/authentication/controllers/onboarding_controller.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 class TOnBoardingNextButton extends StatelessWidget {
   const TOnBoardingNextButton({super.key});
@@ -19,11 +20,11 @@ class TOnBoardingNextButton extends StatelessWidget {
             width: 52,
             height: 52,
             decoration: BoxDecoration(
-              color: const Color(0xFF059669),
+              color: AppColors.primary,
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFF059669).withValues(alpha: 0.35),
+                  color: AppColors.primary.withValues(alpha: 0.35),
                   blurRadius: 12,
                   offset: const Offset(0, 4),
                 ),

@@ -4,6 +4,7 @@ import 'package:iconsax/iconsax.dart';
 
 import 'package:auth_ui_app/features/hrm/screens/common/sync_center_screen.dart';
 import 'package:auth_ui_app/services/sync_controller.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 class AppPageHeader extends StatelessWidget {
   final String title;
@@ -168,9 +169,9 @@ class AppHeaderActionBadge extends StatelessWidget {
     required this.label,
     required this.icon,
     required this.onTap,
-    this.backgroundColor = const Color(0xFFEFF6FF),
+    this.backgroundColor = AppColors.primaryLight,
     this.borderColor = const Color(0xFFDBEAFE),
-    this.contentColor = const Color(0xFF2563EB),
+    this.contentColor = AppColors.primary,
   });
 
   /// Factory preset for History button
@@ -179,9 +180,9 @@ class AppHeaderActionBadge extends StatelessWidget {
       label: "History",
       icon: Icons.history_rounded,
       onTap: onTap,
-      backgroundColor: const Color(0xFFEFF6FF),
+      backgroundColor: AppColors.primaryLight,
       borderColor: const Color(0xFFDBEAFE),
-      contentColor: const Color(0xFF2563EB),
+      contentColor: AppColors.primary,
     );
   }
 
@@ -203,9 +204,9 @@ class AppHeaderActionBadge extends StatelessWidget {
       label: label,
       icon: Icons.add_rounded,
       onTap: onTap,
-      backgroundColor: const Color(0xFFEFF6FF),
-      borderColor: const Color(0xFFBFDBFE),
-      contentColor: const Color(0xFF2563EB),
+      backgroundColor: AppColors.primaryLight,
+      borderColor: AppColors.primaryMid,
+      contentColor: AppColors.primary,
     );
   }
 
@@ -215,9 +216,9 @@ class AppHeaderActionBadge extends StatelessWidget {
       label: "Refresh",
       icon: Iconsax.refresh,
       onTap: onTap,
-      backgroundColor: const Color(0xFFEFF6FF),
+      backgroundColor: AppColors.primaryLight,
       borderColor: const Color(0xFFDBEAFE),
-      contentColor: const Color(0xFF2563EB),
+      contentColor: AppColors.primary,
     );
   }
 

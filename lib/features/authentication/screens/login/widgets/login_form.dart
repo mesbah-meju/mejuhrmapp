@@ -4,6 +4,7 @@ import 'package:iconsax/iconsax.dart';
 
 import 'package:auth_ui_app/features/authentication/controllers/login_controller.dart';
 import 'package:auth_ui_app/features/authentication/screens/password_configuration/forget_password.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 class TLoginForm extends StatelessWidget {
   const TLoginForm({super.key});
@@ -52,7 +53,7 @@ class TLoginForm extends StatelessWidget {
                             Icon(
                               Iconsax.user,
                               size: 15,
-                              color: controller.selectedMode.value == 'staff' ? const Color(0xFF059669) : const Color(0xFF64748B),
+                              color: controller.selectedMode.value == 'staff' ? AppColors.primary : const Color(0xFF64748B),
                             ),
                             const SizedBox(width: 6),
                             Text(
@@ -60,7 +61,7 @@ class TLoginForm extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,
-                                color: controller.selectedMode.value == 'staff' ? const Color(0xFF059669) : const Color(0xFF64748B),
+                                color: controller.selectedMode.value == 'staff' ? AppColors.primary : const Color(0xFF64748B),
                               ),
                             ),
                           ],
@@ -92,7 +93,7 @@ class TLoginForm extends StatelessWidget {
                             Icon(
                               Iconsax.user_octagon,
                               size: 15,
-                              color: controller.selectedMode.value == 'manager' ? const Color(0xFF059669) : const Color(0xFF64748B),
+                              color: controller.selectedMode.value == 'manager' ? AppColors.primary : const Color(0xFF64748B),
                             ),
                             const SizedBox(width: 6),
                             Text(
@@ -100,7 +101,7 @@ class TLoginForm extends StatelessWidget {
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,
-                                color: controller.selectedMode.value == 'manager' ? const Color(0xFF059669) : const Color(0xFF64748B),
+                                color: controller.selectedMode.value == 'manager' ? AppColors.primary : const Color(0xFF64748B),
                               ),
                             ),
                           ],
@@ -120,7 +121,7 @@ class TLoginForm extends StatelessWidget {
             autocorrect: false,
             style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w500, color: Color(0xFF0F172A)),
             decoration: InputDecoration(
-              prefixIcon: const Icon(Iconsax.sms, color: Color(0xFF059669), size: 19),
+              prefixIcon: const Icon(Iconsax.sms, color: AppColors.primary, size: 19),
               hintText: 'Email or Username',
               hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
               filled: true,
@@ -136,7 +137,7 @@ class TLoginForm extends StatelessWidget {
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(14),
-                borderSide: const BorderSide(color: Color(0xFF059669), width: 1.5),
+                borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
               ),
             ),
           ),
@@ -149,7 +150,7 @@ class TLoginForm extends StatelessWidget {
               controller: controller.password,
               style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w500, color: Color(0xFF0F172A)),
               decoration: InputDecoration(
-                prefixIcon: const Icon(Iconsax.lock, color: Color(0xFF059669), size: 19),
+                prefixIcon: const Icon(Iconsax.lock, color: AppColors.primary, size: 19),
                 hintText: 'Password',
                 hintStyle: const TextStyle(fontSize: 13, color: Color(0xFF94A3B8)),
                 filled: true,
@@ -173,7 +174,7 @@ class TLoginForm extends StatelessWidget {
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(14),
-                  borderSide: const BorderSide(color: Color(0xFF059669), width: 1.5),
+                  borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
                 ),
               ),
             ),
@@ -193,7 +194,7 @@ class TLoginForm extends StatelessWidget {
                       height: 24,
                       child: Checkbox(
                         value: controller.rememberMe.value,
-                        activeColor: const Color(0xFF059669),
+                        activeColor: AppColors.primary,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
                         side: const BorderSide(color: Color(0xFFCBD5E1), width: 1.5),
                         onChanged: (value) => controller.rememberMe.value = value ?? false,
@@ -217,14 +218,14 @@ class TLoginForm extends StatelessWidget {
                   padding: EdgeInsets.zero,
                   minimumSize: const Size(0, 0),
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  foregroundColor: const Color(0xFF059669),
+                  foregroundColor: AppColors.primary,
                 ),
                 child: const Text(
                   "Forgot password?",
                   style: TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w700,
-                    color: Color(0xFF059669),
+                    color: AppColors.primary,
                   ),
                 ),
               ),
@@ -240,7 +241,7 @@ class TLoginForm extends StatelessWidget {
               child: ElevatedButton(
                 onPressed: controller.isLoading.value ? null : controller.emailAndPasswordSignIn,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF059669),
+                  backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                   elevation: 0,

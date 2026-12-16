@@ -1,0 +1,451 @@
+{
+  "primary": "#026436",
+  "accent": "#51B829",
+  "symbol_aspect_w_over_h": 0.86675,
+  "assets": {
+    "assets/branding/icons/perfylo_icon.png": {
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "assets/branding/icons/perfylo_icon_dark.png": {
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "assets/branding/icons/perfylo_icon_white.png": {
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "assets/branding/icons/perfylo_icon_green.png": {
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "assets/branding/icons/perfylo_icon_original.png": {
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "assets/branding/logos/perfylo_logo_horizontal.png": {
+      "size": [
+        1537,
+        512
+      ]
+    },
+    "assets/branding/logos/perfylo_logo_compact.png": {
+      "size": [
+        1719,
+        512
+      ]
+    },
+    "assets/branding/logos/perfylo_logo_vertical.png": {
+      "size": [
+        611,
+        812
+      ]
+    },
+    "assets/branding/logos/perfylo_logo_horizontal_dark.png": {
+      "size": [
+        1537,
+        512
+      ]
+    },
+    "assets/branding/logos/perfylo_logo_compact_dark.png": {
+      "size": [
+        1719,
+        512
+      ]
+    },
+    "assets/branding/logos/perfylo_logo_vertical_dark.png": {
+      "size": [
+        611,
+        812
+      ]
+    },
+    "assets/branding/logos/perfylo_logo_horizontal_white.png": {
+      "size": [
+        1537,
+        512
+      ]
+    },
+    "assets/branding/logos/perfylo_logo_compact_white.png": {
+      "size": [
+        1719,
+        512
+      ]
+    },
+    "assets/branding/logos/perfylo_logo_vertical_white.png": {
+      "size": [
+        611,
+        812
+      ]
+    },
+    "assets/branding/logos/perfylo_wordmark.png": {
+      "size": [
+        1173,
+        360
+      ]
+    },
+    "assets/branding/logos/perfylo_wordmark_white.png": {
+      "size": [
+        1173,
+        360
+      ]
+    },
+    "assets/branding/store/perfylo_app_icon_1024.png": {
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "assets/branding/store/perfylo_play_store_512.png": {
+      "size": [
+        512,
+        512
+      ]
+    },
+    "android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png": {
+      "size": [
+        108,
+        108
+      ]
+    },
+    "android/app/src/main/res/mipmap-mdpi/ic_launcher_monochrome.png": {
+      "size": [
+        108,
+        108
+      ]
+    },
+    "android/app/src/main/res/mipmap-mdpi/ic_launcher.png": {
+      "size": [
+        48,
+        48
+      ]
+    },
+    "android/app/src/main/res/drawable-mdpi/ic_stat_perfylo.png": {
+      "size": [
+        24,
+        24
+      ]
+    },
+    "android/app/src/main/res/drawable-mdpi/splash_icon.png": {
+      "size": [
+        288,
+        288
+      ]
+    },
+    "android/app/src/main/res/drawable-night-mdpi/splash_icon.png": {
+      "size": [
+        288,
+        288
+      ]
+    },
+    "android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png": {
+      "size": [
+        162,
+        162
+      ]
+    },
+    "android/app/src/main/res/mipmap-hdpi/ic_launcher_monochrome.png": {
+      "size": [
+        162,
+        162
+      ]
+    },
+    "android/app/src/main/res/mipmap-hdpi/ic_launcher.png": {
+      "size": [
+        72,
+        72
+      ]
+    },
+    "android/app/src/main/res/drawable-hdpi/ic_stat_perfylo.png": {
+      "size": [
+        36,
+        36
+      ]
+    },
+    "android/app/src/main/res/drawable-hdpi/splash_icon.png": {
+      "size": [
+        432,
+        432
+      ]
+    },
+    "android/app/src/main/res/drawable-night-hdpi/splash_icon.png": {
+      "size": [
+        432,
+        432
+      ]
+    },
+    "android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png": {
+      "size": [
+        216,
+        216
+      ]
+    },
+    "android/app/src/main/res/mipmap-xhdpi/ic_launcher_monochrome.png": {
+      "size": [
+        216,
+        216
+      ]
+    },
+    "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png": {
+      "size": [
+        96,
+        96
+      ]
+    },
+    "android/app/src/main/res/drawable-xhdpi/ic_stat_perfylo.png": {
+      "size": [
+        48,
+        48
+      ]
+    },
+    "android/app/src/main/res/drawable-xhdpi/splash_icon.png": {
+      "size": [
+        576,
+        576
+      ]
+    },
+    "android/app/src/main/res/drawable-night-xhdpi/splash_icon.png": {
+      "size": [
+        576,
+        576
+      ]
+    },
+    "android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png": {
+      "size": [
+        324,
+        324
+      ]
+    },
+    "android/app/src/main/res/mipmap-xxhdpi/ic_launcher_monochrome.png": {
+      "size": [
+        324,
+        324
+      ]
+    },
+    "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png": {
+      "size": [
+        144,
+        144
+      ]
+    },
+    "android/app/src/main/res/drawable-xxhdpi/ic_stat_perfylo.png": {
+      "size": [
+        72,
+        72
+      ]
+    },
+    "android/app/src/main/res/drawable-xxhdpi/splash_icon.png": {
+      "size": [
+        864,
+        864
+      ]
+    },
+    "android/app/src/main/res/drawable-night-xxhdpi/splash_icon.png": {
+      "size": [
+        864,
+        864
+      ]
+    },
+    "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png": {
+      "size": [
+        432,
+        432
+      ]
+    },
+    "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_monochrome.png": {
+      "size": [
+        432,
+        432
+      ]
+    },
+    "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png": {
+      "size": [
+        192,
+        192
+      ]
+    },
+    "android/app/src/main/res/drawable-xxxhdpi/ic_stat_perfylo.png": {
+      "size": [
+        96,
+        96
+      ]
+    },
+    "android/app/src/main/res/drawable-xxxhdpi/splash_icon.png": {
+      "size": [
+        1152,
+        1152
+      ]
+    },
+    "android/app/src/main/res/drawable-night-xxxhdpi/splash_icon.png": {
+      "size": [
+        1152,
+        1152
+      ]
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@1x.png": {
+      "size": [
+        20,
+        20
+      ]
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@2x.png": {
+      "size": [
+        40,
+        40
+      ]
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@3x.png": {
+      "size": [
+        60,
+        60
+      ]
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@1x.png": {
+      "size": [
+        29,
+        29
+      ]
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@2x.png": {
+      "size": [
+        58,
+        58
+      ]
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@3x.png": {
+      "size": [
+        87,
+        87
+      ]
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@1x.png": {
+      "size": [
+        40,
+        40
+      ]
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@2x.png": {
+      "size": [
+        80,
+        80
+      ]
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@3x.png": {
+      "size": [
+        120,
+        120
+      ]
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@2x.png": {
+      "size": [
+        120,
+        120
+      ]
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@3x.png": {
+      "size": [
+        180,
+        180
+      ]
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@1x.png": {
+      "size": [
+        76,
+        76
+      ]
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@2x.png": {
+      "size": [
+        152,
+        152
+      ]
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-83.5x83.5@2x.png": {
+      "size": [
+        167,
+        167
+      ]
+    },
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png": {
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage.png": {
+      "size": [
+        128,
+        128
+      ]
+    },
+    "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImageDark.png": {
+      "size": [
+        128,
+        128
+      ]
+    },
+    "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@2x.png": {
+      "size": [
+        256,
+        256
+      ]
+    },
+    "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImageDark@2x.png": {
+      "size": [
+        256,
+        256
+      ]
+    },
+    "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@3x.png": {
+      "size": [
+        384,
+        384
+      ]
+    },
+    "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImageDark@3x.png": {
+      "size": [
+        384,
+        384
+      ]
+    },
+    "web/icons/Icon-192.png": {
+      "size": [
+        192,
+        192
+      ]
+    },
+    "web/icons/Icon-512.png": {
+      "size": [
+        512,
+        512
+      ]
+    },
+    "web/icons/Icon-maskable-192.png": {
+      "size": [
+        192,
+        192
+      ]
+    },
+    "web/icons/Icon-maskable-512.png": {
+      "size": [
+        512,
+        512
+      ]
+    },
+    "web/favicon.png": {
+      "size": [
+        32,
+        32
+      ]
+    }
+  }
+}

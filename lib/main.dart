@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 
+import 'package:auth_ui_app/core/branding/app_brand.dart';
 import 'package:auth_ui_app/core/migration/legacy_getstorage_migrator.dart';
 import 'package:auth_ui_app/features/authentication/screens/splash/splash.dart';
 import 'package:auth_ui_app/routes/app_routes.dart';
 import 'package:auth_ui_app/services/connectivity_service.dart';
 import 'package:auth_ui_app/services/secure_storage_service.dart';
 import 'package:auth_ui_app/services/sync_controller.dart';
-import 'package:auth_ui_app/utils/constants/text_strings.dart';
 import 'package:auth_ui_app/utils/theme/theme.dart';
 
 void main() async {
@@ -49,16 +49,16 @@ void main() async {
     debugPrint("SyncController init error: $e");
   }
 
-  runApp(const AuthUiApp());
+  runApp(const PerfyloApp());
 }
 
-class AuthUiApp extends StatelessWidget {
-  const AuthUiApp({super.key});
+class PerfyloApp extends StatelessWidget {
+  const PerfyloApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      title: TTexts.appName,
+      title: AppBrand.name,
       debugShowCheckedModeBanner: false,
       themeMode: ThemeMode.system,
       theme: TAppTheme.lightTheme,

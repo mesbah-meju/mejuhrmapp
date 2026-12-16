@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 /// Highly customizable, production-ready Multi-line Description/Notes Area component
 class CustomTextArea extends StatelessWidget {
@@ -95,7 +96,7 @@ class CustomTextArea extends StatelessWidget {
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: borderRad,
-              borderSide: const BorderSide(color: Color(0xFF2563EB), width: 1.5),
+              borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
             ),
             errorBorder: OutlineInputBorder(
               borderRadius: borderRad,

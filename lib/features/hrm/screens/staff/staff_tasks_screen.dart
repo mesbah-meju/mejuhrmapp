@@ -7,6 +7,7 @@ import 'package:auth_ui_app/common/widgets/app_page_header.dart';
 import 'package:auth_ui_app/features/hrm/controllers/controllers.dart';
 import 'package:auth_ui_app/features/hrm/models/task_model.dart';
 import 'package:auth_ui_app/features/hrm/screens/staff/staff_attendance_screen.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 class TasksScreen extends StatefulWidget {
   final VoidCallback? onBackToDashboard;
@@ -47,7 +48,7 @@ class _TasksScreenState extends State<TasksScreen> {
 
         return FloatingActionButton.extended(
           onPressed: () => _showAddAdditionalTaskSheet(),
-          backgroundColor: const Color(0xFF2563EB),
+          backgroundColor: AppColors.primary,
           icon: const Icon(Icons.add_task_rounded, color: Colors.white, size: 20),
           label: const Text(
             "Log Ad-Hoc Task",
@@ -58,7 +59,7 @@ class _TasksScreenState extends State<TasksScreen> {
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: controller.refreshAll,
-          color: const Color(0xFF2563EB),
+          color: AppColors.primary,
           child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
@@ -115,18 +116,18 @@ class _TasksScreenState extends State<TasksScreen> {
                             child: Container(
                               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                               decoration: BoxDecoration(
-                                color: const Color(0xFFEFF6FF),
+                                color: AppColors.primaryLight,
                                 borderRadius: BorderRadius.circular(8),
-                                border: Border.all(color: const Color(0xFFBFDBFE)),
+                                border: Border.all(color: AppColors.primaryMid),
                               ),
                               child: const Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Icon(Icons.add, size: 14, color: Color(0xFF2563EB)),
+                                  Icon(Icons.add, size: 14, color: AppColors.primary),
                                   SizedBox(width: 4),
                                   Text(
                                     "Ad-Hoc Task",
-                                    style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: Color(0xFF2563EB)),
+                                    style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: AppColors.primary),
                                   ),
                                 ],
                               ),
@@ -138,7 +139,7 @@ class _TasksScreenState extends State<TasksScreen> {
                             style: const TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
-                              color: Color(0xFF2563EB),
+                              color: AppColors.primary,
                             ),
                           ),
                       ],
@@ -193,10 +194,10 @@ class _TasksScreenState extends State<TasksScreen> {
 
     final Color badgeColor = hasClockedOut
         ? const Color(0xFF475569)
-        : (isClockedIn ? const Color(0xFF059669) : const Color(0xFF2563EB));
+        : (isClockedIn ? const Color(0xFF059669) : AppColors.primary);
     final Color badgeBg = hasClockedOut
         ? const Color(0xFFF1F5F9)
-        : (isClockedIn ? const Color(0xFFDCFCE7) : const Color(0xFFEFF6FF));
+        : (isClockedIn ? const Color(0xFFDCFCE7) : AppColors.primaryLight);
     final IconData statusIcon = hasClockedOut
         ? Icons.check_circle_outline_rounded
         : (isClockedIn ? Icons.verified_rounded : Icons.lock_clock_rounded);
@@ -220,10 +221,10 @@ class _TasksScreenState extends State<TasksScreen> {
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: const Color(0xFFEFF6FF),
+              color: AppColors.primaryLight,
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const Icon(Iconsax.calendar_1, size: 18, color: Color(0xFF2563EB)),
+            child: const Icon(Iconsax.calendar_1, size: 18, color: AppColors.primary),
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -342,7 +343,7 @@ class _TasksScreenState extends State<TasksScreen> {
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
-                color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF64748B),
+                color: isSelected ? AppColors.primary : const Color(0xFF64748B),
               ),
             ),
           ),
@@ -370,15 +371,15 @@ class _TasksScreenState extends State<TasksScreen> {
           colors: hasClockedOut
               ? const [Color(0xFF334155), Color(0xFF475569)]
               : (isClockedIn
-                  ? const [Color(0xFF1E3A8A), Color(0xFF2563EB)]
-                  : const [Color(0xFF3B82F6), Color(0xFF1D4ED8)]),
+                  ? const [AppColors.primaryDeep, AppColors.primary]
+                  : const [AppColors.primaryBright, AppColors.primaryDark]),
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(20),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF2563EB).withValues(alpha: hasClockedOut ? 0.1 : 0.25),
+            color: AppColors.primary.withValues(alpha: hasClockedOut ? 0.1 : 0.25),
             blurRadius: 12,
             offset: const Offset(0, 5),
           ),
@@ -504,7 +505,7 @@ class _TasksScreenState extends State<TasksScreen> {
                     color: isDone
                         ? (isApproved
                             ? const Color(0xFF059669)
-                            : (isByOther ? const Color(0xFF64748B) : const Color(0xFF2563EB)))
+                            : (isByOther ? const Color(0xFF64748B) : AppColors.primary))
                         : Colors.transparent,
                     shape: BoxShape.circle,
                     border: Border.all(
@@ -575,7 +576,7 @@ class _TasksScreenState extends State<TasksScreen> {
               else if (isByOther)
                 _buildBadge("By ${task.completedByName ?? 'Other'}", const Color(0xFF64748B), const Color(0xFFF1F5F9))
               else if (isDone)
-                _buildBadge("Completed", const Color(0xFF2563EB), const Color(0xFFEFF6FF)),
+                _buildBadge("Completed", AppColors.primary, AppColors.primaryLight),
             ],
           ),
 
@@ -714,7 +715,7 @@ class _TasksScreenState extends State<TasksScreen> {
               const SizedBox(height: 6),
               Text(
                 task.taskName,
-                style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: Color(0xFF2563EB)),
+                style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: AppColors.primary),
               ),
               if (task.description != null) ...[
                 const SizedBox(height: 4),
@@ -749,7 +750,7 @@ class _TasksScreenState extends State<TasksScreen> {
                     controller.toggleTask(task, notes: notesController.text.trim());
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: task.isCompleted ? const Color(0xFFDC2626) : const Color(0xFF2563EB),
+                    backgroundColor: task.isCompleted ? const Color(0xFFDC2626) : AppColors.primary,
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   ),
@@ -797,10 +798,10 @@ class _TasksScreenState extends State<TasksScreen> {
                         Container(
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFEFF6FF),
+                            color: AppColors.primaryLight,
                             borderRadius: BorderRadius.circular(10),
                           ),
-                          child: const Icon(Icons.add_task_rounded, color: Color(0xFF2563EB), size: 18),
+                          child: const Icon(Icons.add_task_rounded, color: AppColors.primary, size: 18),
                         ),
                         const SizedBox(width: 10),
                         const Text(
@@ -901,7 +902,7 @@ class _TasksScreenState extends State<TasksScreen> {
                       ),
                       Switch(
                         value: isCompleted,
-                        activeTrackColor: const Color(0xFF2563EB),
+                        activeTrackColor: AppColors.primary,
                         activeThumbColor: Colors.white,
                         onChanged: (val) => setSheetState(() => isCompleted = val),
                       ),
@@ -939,7 +940,7 @@ class _TasksScreenState extends State<TasksScreen> {
                                 if (ok) Get.back();
                               },
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF2563EB),
+                          backgroundColor: AppColors.primary,
                           foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                         ),
@@ -1000,7 +1001,7 @@ class _TasksScreenState extends State<TasksScreen> {
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: () => controller.fetchHistory(),
-          color: const Color(0xFF2563EB),
+          color: AppColors.primary,
           child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
@@ -1080,7 +1081,7 @@ class _TasksScreenState extends State<TasksScreen> {
         ),
         IconButton(
           onPressed: () => controller.fetchHistory(),
-          icon: const Icon(Icons.refresh_rounded, color: Color(0xFF2563EB)),
+          icon: const Icon(Icons.refresh_rounded, color: AppColors.primary),
         ),
       ],
     );
@@ -1111,7 +1112,7 @@ class _TasksScreenState extends State<TasksScreen> {
           ),
           Row(
             children: [
-              const Icon(Iconsax.calendar_2, size: 18, color: Color(0xFF2563EB)),
+              const Icon(Iconsax.calendar_2, size: 18, color: AppColors.primary),
               const SizedBox(width: 8),
               Text(
                 monthName,
@@ -1153,7 +1154,7 @@ class _TasksScreenState extends State<TasksScreen> {
         children: [
           const Row(
             children: [
-              Icon(Iconsax.chart_2, size: 16, color: Color(0xFF2563EB)),
+              Icon(Iconsax.chart_2, size: 16, color: AppColors.primary),
               SizedBox(width: 6),
               Text(
                 "Monthly Performance Summary",
@@ -1164,7 +1165,7 @@ class _TasksScreenState extends State<TasksScreen> {
           const SizedBox(height: 12),
           Row(
             children: [
-              _buildMiniMetric("Completed", "${summary.totalCompletions}", const Color(0xFF2563EB), const Color(0xFFEFF6FF)),
+              _buildMiniMetric("Completed", "${summary.totalCompletions}", AppColors.primary, AppColors.primaryLight),
               const SizedBox(width: 8),
               _buildMiniMetric("Approved", "${summary.totalApproved}", const Color(0xFF059669), const Color(0xFFDCFCE7)),
               const SizedBox(width: 8),
@@ -1240,7 +1241,7 @@ class _TasksScreenState extends State<TasksScreen> {
               label: Text(f.capitalizeFirst ?? f),
               selected: isSelected,
               onSelected: (_) => controller.setFilter(f),
-              selectedColor: const Color(0xFF2563EB),
+              selectedColor: AppColors.primary,
               backgroundColor: Colors.white,
               labelStyle: TextStyle(
                 fontSize: 11.5,
@@ -1249,7 +1250,7 @@ class _TasksScreenState extends State<TasksScreen> {
               ),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
-                side: BorderSide(color: isSelected ? const Color(0xFF2563EB) : const Color(0xFFE2E8F0)),
+                side: BorderSide(color: isSelected ? AppColors.primary : const Color(0xFFE2E8F0)),
               ),
             ),
           );
@@ -1261,8 +1262,8 @@ class _TasksScreenState extends State<TasksScreen> {
   Widget _buildHistoryItemCard(TaskHistoryItemModel item) {
     final isApproved = item.status == 'approved';
     final isRejected = item.status == 'rejected';
-    final Color badgeColor = isApproved ? const Color(0xFF059669) : (isRejected ? const Color(0xFFDC2626) : const Color(0xFF2563EB));
-    final Color badgeBg = isApproved ? const Color(0xFFDCFCE7) : (isRejected ? const Color(0xFFFEE2E2) : const Color(0xFFEFF6FF));
+    final Color badgeColor = isApproved ? const Color(0xFF059669) : (isRejected ? const Color(0xFFDC2626) : AppColors.primary);
+    final Color badgeBg = isApproved ? const Color(0xFFDCFCE7) : (isRejected ? const Color(0xFFFEE2E2) : AppColors.primaryLight);
 
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
@@ -1447,8 +1448,8 @@ class _TasksScreenState extends State<TasksScreen> {
                 title: "Monthly Expense Receipt Verification",
                 project: "Finance & Admin",
                 priority: "Normal",
-                priorityColor: const Color(0xFF2563EB),
-                priorityBg: const Color(0xFFEFF6FF),
+                priorityColor: AppColors.primary,
+                priorityBg: AppColors.primaryLight,
                 dueDate: "Due Oct 20, 2026",
                 progress: 0.15,
               ),
@@ -1534,7 +1535,7 @@ class _TasksScreenState extends State<TasksScreen> {
             child: LinearProgressIndicator(
               value: progress,
               backgroundColor: const Color(0xFFF1F5F9),
-              valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF2563EB)),
+              valueColor: const AlwaysStoppedAnimation<Color>(AppColors.primary),
               minHeight: 6,
             ),
           ),

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+
+import 'package:auth_ui_app/core/branding/branding.dart';
 import '../constants/colors.dart';
 import 'widget_themes/appbar_theme.dart';
 import 'widget_themes/bottom_sheet_theme.dart';
@@ -14,9 +16,10 @@ class TAppTheme {
 
   static ThemeData lightTheme = ThemeData(
     useMaterial3: true,
-    fontFamily: 'Poppins',
+    fontFamily: AppBrand.fontFamily,
     disabledColor: TColors.grey,
     brightness: Brightness.light,
+    colorScheme: BrandColors.colorScheme(Brightness.light),
     primaryColor: TColors.primary,
     textTheme: TTextTheme.lightTextTheme,
     chipTheme: TChipTheme.lightChipTheme,
@@ -31,9 +34,10 @@ class TAppTheme {
 
   static ThemeData darkTheme = ThemeData(
     useMaterial3: true,
-    fontFamily: 'Poppins',
+    fontFamily: AppBrand.fontFamily,
     disabledColor: TColors.grey,
     brightness: Brightness.dark,
+    colorScheme: BrandColors.colorScheme(Brightness.dark),
     primaryColor: TColors.primary,
     textTheme: TTextTheme.darkTextTheme,
     chipTheme: TChipTheme.darkChipTheme,

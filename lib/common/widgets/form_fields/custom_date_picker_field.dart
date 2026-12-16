@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 /// A sleek, customizable Date Picker input field.
 class CustomDatePickerField extends StatelessWidget {
@@ -48,7 +49,7 @@ class CustomDatePickerField extends StatelessWidget {
         return Theme(
           data: Theme.of(context).copyWith(
             colorScheme: const ColorScheme.light(
-              primary: Color(0xFF2563EB),
+              primary: AppColors.primary,
               onPrimary: Colors.white,
               onSurface: Color(0xFF1E293B),
             ),
@@ -198,7 +199,7 @@ class CustomTimePickerField extends StatelessWidget {
         return Theme(
           data: Theme.of(context).copyWith(
             colorScheme: const ColorScheme.light(
-              primary: Color(0xFF2563EB),
+              primary: AppColors.primary,
               onPrimary: Colors.white,
               onSurface: Color(0xFF1E293B),
             ),

@@ -1,18 +1,20 @@
+import 'package:auth_ui_app/core/branding/app_brand.dart';
+
 class TTexts {
   static const String and = "and";
   static const String skip = "Skip";
   static const String done = "Done";
   static const String submit = "Submit";
-  static const String appName = "meju HRM";
-  static const String appTagline = "Smart Workforce & HR Management";
+  static const String appName = AppBrand.name;
+  static const String appTagline = AppBrand.tagline;
   static const String tContinue = "Continue";
   static const String getStarted = "Get Started";
 
   // Splash Screen
-  static const String splashTitle = "meju HRM";
+  static const String splashTitle = AppBrand.name;
   static const String splashSubTitle = "Workforce Solutions at Your Fingertips";
 
-  // HRM Onboarding - Performly Sales & Performance
+  // Onboarding - Sales & Performance
   static const String onBoardingTitle1 = "See Your\nSales Performance";
   static const String onBoardingTitle2 = "Set Targets &\nTrack Progress";
   static const String onBoardingTitle3 = "Commission &\nTeam Growth";
@@ -40,7 +42,7 @@ class TTexts {
   static const String termsOfUse = "Terms of Service";
   static const String resendEmail = "Resend Verification Code";
 
-  static const String loginTitle = "Welcome to meju HRM";
+  static const String loginTitle = "Welcome to ${AppBrand.name}";
   static const String loginSubTitle = "Sign in to access your attendance, leaves, and employee dashboard.";
   static const String signupTitle = "Join Your Organization";
   static const String forgetPasswordTitle = "Reset Portal Access";

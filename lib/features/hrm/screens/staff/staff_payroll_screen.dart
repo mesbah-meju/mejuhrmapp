@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 
 import 'package:auth_ui_app/common/widgets/app_page_header.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 class PayrollScreen extends StatefulWidget {
   final VoidCallback? onBackToDashboard;
@@ -229,7 +230,7 @@ class _PayrollScreenState extends State<PayrollScreen> {
                   Expanded(
                     child: _buildMetricPill(
                       icon: Icons.calendar_today_rounded,
-                      iconColor: const Color(0xFF2563EB),
+                      iconColor: AppColors.primary,
                       title: "Working Days",
                       value: "20 / 22",
                       subtitle: "Completed",
@@ -448,9 +449,9 @@ class _PayrollScreenState extends State<PayrollScreen> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEFF6FF),
+                  color: AppColors.primaryLight,
                   borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: const Color(0xFFBFDBFE)),
+                  border: Border.all(color: AppColors.primaryMid),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -460,7 +461,7 @@ class _PayrollScreenState extends State<PayrollScreen> {
                         Container(
                           padding: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF2563EB),
+                            color: AppColors.primary,
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: const Icon(Icons.account_balance_wallet_rounded, color: Colors.white, size: 18),
@@ -468,13 +469,13 @@ class _PayrollScreenState extends State<PayrollScreen> {
                         const SizedBox(width: 12),
                         const Text(
                           "Net Payable (You Will Get)",
-                          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: Color(0xFF1E3A8A)),
+                          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.primaryDeep),
                         ),
                       ],
                     ),
                     const Text(
                       "BDT 32,500",
-                      style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: Color(0xFF2563EB)),
+                      style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: AppColors.primary),
                     ),
                   ],
                 ),
@@ -532,7 +533,7 @@ class _PayrollScreenState extends State<PayrollScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.access_time_filled_rounded, size: 16, color: Color(0xFF2563EB)),
+          const Icon(Icons.access_time_filled_rounded, size: 16, color: AppColors.primary),
           const SizedBox(height: 6),
           const Text("Total Hours", style: TextStyle(fontSize: 10, color: Color(0xFF64748B))),
           const SizedBox(height: 2),
@@ -545,7 +546,7 @@ class _PayrollScreenState extends State<PayrollScreen> {
           const SizedBox(height: 4),
           Row(
             children: [
-              const Text("83%", style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: Color(0xFF2563EB))),
+              const Text("83%", style: TextStyle(fontSize: 9, fontWeight: FontWeight.bold, color: AppColors.primary)),
               const SizedBox(width: 4),
               Expanded(
                 child: ClipRRect(
@@ -553,7 +554,7 @@ class _PayrollScreenState extends State<PayrollScreen> {
                   child: const LinearProgressIndicator(
                     value: 0.83,
                     backgroundColor: Color(0xFFE2E8F0),
-                    valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF2563EB)),
+                    valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary),
                     minHeight: 4,
                   ),
                 ),
@@ -648,7 +649,7 @@ class _PayrollScreenState extends State<PayrollScreen> {
             style: TextStyle(
               fontSize: 11,
               fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
-              color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF64748B),
+              color: isSelected ? AppColors.primary : const Color(0xFF64748B),
             ),
           ),
         ),
@@ -694,7 +695,7 @@ class _PayrollScreenState extends State<PayrollScreen> {
                 width: 52,
                 height: 52,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEFF6FF),
+                  color: AppColors.primaryLight,
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: Column(
@@ -705,7 +706,7 @@ class _PayrollScreenState extends State<PayrollScreen> {
                       style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w900,
-                        color: Color(0xFF2563EB),
+                        color: AppColors.primary,
                       ),
                     ),
                     Text(
@@ -713,7 +714,7 @@ class _PayrollScreenState extends State<PayrollScreen> {
                       style: const TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
-                        color: Color(0xFF2563EB),
+                        color: AppColors.primary,
                       ),
                     ),
                   ],

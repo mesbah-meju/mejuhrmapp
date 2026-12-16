@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 class AppNotification {
   final String id;
@@ -71,7 +72,7 @@ class AppNotification {
   Color get color {
     switch (category) {
       case 'attendance':
-        return const Color(0xFF2563EB);
+        return AppColors.primary;
       case 'task':
         return const Color(0xFF059669);
       case 'target':

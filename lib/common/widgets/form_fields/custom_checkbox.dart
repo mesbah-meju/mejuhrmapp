@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 /// A modern, styled checkbox tile with title, subtitle, optional icon, and rounded card or clean styling.
 class CustomCheckboxTile extends StatelessWidget {
@@ -29,7 +30,7 @@ class CustomCheckboxTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final primaryColor = activeColor ?? const Color(0xFF2563EB);
+    final primaryColor = activeColor ?? AppColors.primary;
 
     final tileContent = InkWell(
       onTap: enabled && onChanged != null ? () => onChanged!(!value) : null,
@@ -146,7 +147,7 @@ class CustomCheckbox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final effectiveActiveColor = activeColor ?? const Color(0xFF2563EB);
+    final effectiveActiveColor = activeColor ?? AppColors.primary;
 
     return GestureDetector(
       onTap: enabled && onChanged != null ? () => onChanged!(!value) : null,

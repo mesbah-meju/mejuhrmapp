@@ -7,6 +7,7 @@ import 'package:auth_ui_app/common/widgets/app_page_header.dart';
 import 'package:auth_ui_app/core/database/app_database.dart';
 import 'package:auth_ui_app/services/connectivity_service.dart';
 import 'package:auth_ui_app/services/sync_controller.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 class SyncCenterScreen extends StatefulWidget {
   const SyncCenterScreen({super.key});
@@ -200,7 +201,7 @@ class _SyncCenterScreenState extends State<SyncCenterScreen> {
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
-                    color: isManualOffline ? const Color(0xFF059669) : const Color(0xFF2563EB),
+                    color: isManualOffline ? const Color(0xFF059669) : AppColors.primary,
                   ),
                 ),
               ),
@@ -236,7 +237,7 @@ class _SyncCenterScreenState extends State<SyncCenterScreen> {
               child: _buildMetricItem(
                 label: "Syncing",
                 count: "$syncing",
-                color: const Color(0xFF2563EB),
+                color: AppColors.primary,
                 bgColor: const Color(0xFFDBEAFE),
                 icon: Iconsax.refresh,
               ),
@@ -320,7 +321,7 @@ class _SyncCenterScreenState extends State<SyncCenterScreen> {
       children: [
         Expanded(
           child: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFF2563EB),
+            backgroundColor: AppColors.primary,
             padding: const EdgeInsets.symmetric(vertical: 12),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             elevation: 0,
@@ -388,7 +389,7 @@ class _SyncCenterScreenState extends State<SyncCenterScreen> {
               label: Text(f),
               selected: isSelected,
               onSelected: (_) => setState(() => _selectedFilter = f),
-              selectedColor: const Color(0xFF2563EB),
+              selectedColor: AppColors.primary,
               backgroundColor: Colors.white,
               labelStyle: TextStyle(
                 fontSize: 11,
@@ -397,7 +398,7 @@ class _SyncCenterScreenState extends State<SyncCenterScreen> {
               ),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(10),
-                side: BorderSide(color: isSelected ? const Color(0xFF2563EB) : const Color(0xFFE2E8F0)),
+                side: BorderSide(color: isSelected ? AppColors.primary : const Color(0xFFE2E8F0)),
               ),
             ),
           );
@@ -416,7 +417,7 @@ class _SyncCenterScreenState extends State<SyncCenterScreen> {
         badgeBg = const Color(0xFFDCFCE7);
         break;
       case 'syncing':
-        badgeColor = const Color(0xFF2563EB);
+        badgeColor = AppColors.primary;
         badgeBg = const Color(0xFFDBEAFE);
         break;
       case 'failed':

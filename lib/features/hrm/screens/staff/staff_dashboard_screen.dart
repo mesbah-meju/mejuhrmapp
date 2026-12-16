@@ -14,6 +14,7 @@ import 'package:auth_ui_app/features/hrm/screens/staff/staff_targets_screen.dart
 import 'package:auth_ui_app/features/hrm/screens/staff/staff_tasks_screen.dart';
 import 'package:auth_ui_app/services/auth_service.dart';
 import 'package:auth_ui_app/services/sync_controller.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 class HrmDashboardScreen extends StatefulWidget {
   const HrmDashboardScreen({super.key});
@@ -201,7 +202,7 @@ class _HrmDashboardScreenState extends State<HrmDashboardScreen>
                   'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200',
                   fit: BoxFit.cover,
                   errorBuilder: (_, __, ___) => Container(
-                    color: const Color(0xFF2563EB),
+                    color: AppColors.primary,
                     child: Center(child: Text(initials, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 15))),
                   ),
                 ),
@@ -280,7 +281,7 @@ class _HrmDashboardScreenState extends State<HrmDashboardScreen>
           // Card Header (Filter removed)
           const Row(
             children: [
-              Icon(Icons.bar_chart_rounded, color: Color(0xFF2563EB), size: 24),
+              Icon(Icons.bar_chart_rounded, color: AppColors.primary, size: 24),
               SizedBox(width: 8),
               Text(
                 "Performance Overview",
@@ -320,8 +321,8 @@ class _HrmDashboardScreenState extends State<HrmDashboardScreen>
               const SizedBox(width: 10),
               Expanded(
                 child: _buildMetricTile(
-                  bgColor: const Color(0xFFEFF6FF),
-                  iconColor: const Color(0xFF2563EB),
+                  bgColor: AppColors.primaryLight,
+                  iconColor: AppColors.primary,
                   icon: Icons.check_circle_rounded,
                   value: "18 / 22",
                   valueColor: const Color(0xFF0F172A),
@@ -741,12 +742,12 @@ class _HrmDashboardScreenState extends State<HrmDashboardScreen>
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFEFF6FF),
+                            color: AppColors.primaryLight,
                             borderRadius: BorderRadius.circular(20),
                           ),
                           child: const Text(
                             "Clock in to view",
-                            style: TextStyle(fontSize: 11, color: Color(0xFF2563EB), fontWeight: FontWeight.w600),
+                            style: TextStyle(fontSize: 11, color: AppColors.primary, fontWeight: FontWeight.w600),
                           ),
                         )
                       else
@@ -1250,11 +1251,11 @@ class _HrmDashboardScreenState extends State<HrmDashboardScreen>
                 const SizedBox(width: 10),
                 _buildFinanceCard(
                   icon: Icons.access_time_filled_rounded,
-                  iconColor: const Color(0xFF2563EB),
+                  iconColor: AppColors.primary,
                   iconBg: const Color(0xFFDBEAFE),
                   title: "Not Paid",
                   amount: "₹ 10,000",
-                  amountColor: const Color(0xFF2563EB),
+                  amountColor: AppColors.primary,
                 ),
                 const SizedBox(width: 10),
                 _buildFinanceCard(
@@ -1414,7 +1415,7 @@ class _HrmDashboardScreenState extends State<HrmDashboardScreen>
         curve: Curves.easeOut,
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFFEFF6FF) : Colors.transparent,
+          color: isSelected ? AppColors.primaryLight : Colors.transparent,
           borderRadius: BorderRadius.circular(14),
         ),
         child: Column(
@@ -1422,7 +1423,7 @@ class _HrmDashboardScreenState extends State<HrmDashboardScreen>
           children: [
             Icon(
               isSelected ? activeIcon : inactiveIcon,
-              color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF94A3B8),
+              color: isSelected ? AppColors.primary : const Color(0xFF94A3B8),
               size: 22,
             ),
             const SizedBox(height: 3),
@@ -1430,7 +1431,7 @@ class _HrmDashboardScreenState extends State<HrmDashboardScreen>
               duration: const Duration(milliseconds: 180),
               style: TextStyle(
                 fontSize: 10,
-                color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF94A3B8),
+                color: isSelected ? AppColors.primary : const Color(0xFF94A3B8),
                 fontWeight: isSelected ? FontWeight.w800 : FontWeight.w500,
               ),
               child: Text(label),

@@ -2,11 +2,11 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'package:auth_ui_app/core/branding/branding.dart';
 import 'package:auth_ui_app/features/authentication/screens/onboarding/onboarding.dart';
 import 'package:auth_ui_app/features/hrm/screens/manager/manager_dashboard.dart';
 import 'package:auth_ui_app/features/hrm/screens/staff/staff_dashboard_screen.dart';
 import 'package:auth_ui_app/services/auth_service.dart';
-import 'package:auth_ui_app/utils/constants/image_strings.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -79,8 +79,11 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   Widget build(BuildContext context) {
+    final brightness = Theme.of(context).brightness;
+
     return Scaffold(
-      backgroundColor: Colors.white,
+      // Same colour as the native splash so the hand-off is seamless.
+      backgroundColor: BrandColors.background(brightness),
       body: Center(
         child: FadeTransition(
           opacity: _fadeAnimation,
@@ -91,71 +94,14 @@ class _SplashScreenState extends State<SplashScreen>
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  // mejuHRM App Icon
-                  Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(24),
-                      boxShadow: [
-                        BoxShadow(
-                          color: const Color(0xFF059669).withValues(alpha: 0.15),
-                          blurRadius: 20,
-                          offset: const Offset(0, 8),
-                        ),
-                      ],
-                    ),
-                    child: Image.asset(
-                      TImages.mejuHrmIcon,
-                      width: 86,
-                      height: 86,
-                      fit: BoxFit.contain,
-                      errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-
-                  // mejuHRM Full Logo
-                  Image.asset(
-                    TImages.mejuHrmLogo,
-                    width: 230,
-                    fit: BoxFit.contain,
-                    errorBuilder: (context, error, stackTrace) {
-                      return RichText(
-                        textAlign: TextAlign.center,
-                        text: const TextSpan(
-                          children: [
-                            TextSpan(
-                              text: "meju",
-                              style: TextStyle(
-                                fontSize: 32,
-                                fontWeight: FontWeight.bold,
-                                color: Color(0xFF059669),
-                                letterSpacing: -0.5,
-                              ),
-                            ),
-                            TextSpan(
-                              text: "HRM",
-                              style: TextStyle(
-                                fontSize: 32,
-                                fontWeight: FontWeight.w900,
-                                color: Color(0xFF0F172A),
-                                letterSpacing: -0.5,
-                              ),
-                            ),
-                          ],
-                        ),
-                      );
-                    },
-                  ),
-                  const SizedBox(height: 6),
-
-                  const Text(
-                    "SALES • Track • GROWTH",
-                    style: TextStyle(
-                      fontSize: 10,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 2.2,
-                      color: Color(0xFF64748B),
-                    ),
+                  const BrandLogo.vertical(size: BrandLogoSize.xl),
+                  const SizedBox(height: 14),
+                  Text(
+                    AppBrand.tagline.toUpperCase(),
+                    textAlign: TextAlign.center,
+                    style: brightness == Brightness.dark
+                        ? AppBrand.taglineStyle.copyWith(color: const Color(0xFF94A3B8))
+                        : AppBrand.taglineStyle,
                   ),
                 ],
               ),

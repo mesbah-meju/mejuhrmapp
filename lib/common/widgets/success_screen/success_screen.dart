@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:lottie/lottie.dart';
 
+import 'package:auth_ui_app/core/branding/branding.dart';
 import 'package:auth_ui_app/utils/constants/sizes.dart';
 import 'package:auth_ui_app/utils/constants/text_strings.dart';
 import '../../styles/spacing_styles.dart';
@@ -8,13 +8,12 @@ import '../../styles/spacing_styles.dart';
 class SuccessScreen extends StatelessWidget {
   const SuccessScreen({
     super.key,
-    required this.image,
     required this.title,
     required this.subTitle,
     required this.onPressed,
   });
 
-  final String image, title, subTitle;
+  final String title, subTitle;
   final VoidCallback onPressed;
 
   @override
@@ -25,15 +24,32 @@ class SuccessScreen extends StatelessWidget {
           padding: TSpacingStyle.paddingWithAppBarHeight * 2,
           child: Column(
             children: [
-              Lottie.asset(image, width: MediaQuery.of(context).size.width * 0.6),
+              Container(
+                width: 112,
+                height: 112,
+                decoration: const BoxDecoration(
+                  color: BrandColors.primaryLight,
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.check_circle_rounded,
+                  size: 64,
+                  color: BrandColors.primary,
+                ),
+              ),
               const SizedBox(height: TSizes.spaceBtwSections),
-              Text(title, style: Theme.of(context).textTheme.headlineMedium, textAlign: TextAlign.center),
+              Text(title,
+                  style: Theme.of(context).textTheme.headlineMedium,
+                  textAlign: TextAlign.center),
               const SizedBox(height: TSizes.spaceBtwItems),
-              Text(subTitle, style: Theme.of(context).textTheme.labelMedium, textAlign: TextAlign.center),
+              Text(subTitle,
+                  style: Theme.of(context).textTheme.labelMedium,
+                  textAlign: TextAlign.center),
               const SizedBox(height: TSizes.spaceBtwSections),
               SizedBox(
                 width: double.infinity,
-                child: ElevatedButton(onPressed: onPressed, child: const Text(TTexts.tContinue)),
+                child: ElevatedButton(
+                    onPressed: onPressed, child: const Text(TTexts.tContinue)),
               ),
             ],
           ),

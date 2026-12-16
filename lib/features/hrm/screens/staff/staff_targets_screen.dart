@@ -8,6 +8,7 @@ import 'package:auth_ui_app/features/hrm/controllers/controllers.dart';
 import 'package:auth_ui_app/features/hrm/models/target_model.dart';
 import 'package:auth_ui_app/services/auth_service.dart';
 import 'package:auth_ui_app/utils/helpers/helper_functions.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 class TargetsScreen extends StatefulWidget {
   final VoidCallback? onBackToDashboard;
@@ -36,7 +37,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
       backgroundColor: const Color(0xFFF8FAFC),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _showLogSaleBottomSheet(null),
-        backgroundColor: const Color(0xFF2563EB),
+        backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
         elevation: 4,
         icon: const Icon(Icons.add_rounded, size: 20),
@@ -48,7 +49,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
       body: SafeArea(
         child: RefreshIndicator(
           onRefresh: controller.refreshAll,
-          color: const Color(0xFF2563EB),
+          color: AppColors.primary,
           child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
@@ -150,7 +151,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
               style: TextStyle(
                 fontSize: 11.5,
                 fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
-                color: isSelected ? const Color(0xFF2563EB) : const Color(0xFF64748B),
+                color: isSelected ? AppColors.primary : const Color(0xFF64748B),
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -218,9 +219,9 @@ class _TargetsScreenState extends State<TargetsScreen> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFF2563EB) : Colors.white,
+          color: isSelected ? AppColors.primary : Colors.white,
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: isSelected ? const Color(0xFF2563EB) : const Color(0xFFE2E8F0)),
+          border: Border.all(color: isSelected ? AppColors.primary : const Color(0xFFE2E8F0)),
         ),
         child: Text(
           label,
@@ -242,14 +243,14 @@ class _TargetsScreenState extends State<TargetsScreen> {
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xFF0F172A), Color(0xFF1E3A8A)],
+          colors: [Color(0xFF0F172A), AppColors.primaryDeep],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(22),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF1E3A8A).withValues(alpha: 0.25),
+            color: AppColors.primaryDeep.withValues(alpha: 0.25),
             blurRadius: 14,
             offset: const Offset(0, 6),
           ),
@@ -440,12 +441,12 @@ class _TargetsScreenState extends State<TargetsScreen> {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEFF6FF),
+                      color: AppColors.primaryLight,
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
                       target.periodType.toUpperCase(),
-                      style: const TextStyle(fontSize: 9.5, fontWeight: FontWeight.w800, color: Color(0xFF2563EB)),
+                      style: const TextStyle(fontSize: 9.5, fontWeight: FontWeight.w800, color: AppColors.primary),
                     ),
                   ),
                   const SizedBox(width: 6),
@@ -465,7 +466,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
-                  color: isAchieved ? const Color(0xFFDCFCE7) : const Color(0xFFEFF6FF),
+                  color: isAchieved ? const Color(0xFFDCFCE7) : AppColors.primaryLight,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Text(
@@ -473,7 +474,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w900,
-                    color: isAchieved ? const Color(0xFF059669) : const Color(0xFF2563EB),
+                    color: isAchieved ? const Color(0xFF059669) : AppColors.primary,
                   ),
                 ),
               ),
@@ -522,7 +523,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
                     style: TextStyle(
                       fontSize: 13.5,
                       fontWeight: FontWeight.w800,
-                      color: isAchieved ? const Color(0xFF059669) : const Color(0xFF2563EB),
+                      color: isAchieved ? const Color(0xFF059669) : AppColors.primary,
                     ),
                   ),
                 ],
@@ -537,7 +538,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
               value: progressFraction,
               backgroundColor: const Color(0xFFF1F5F9),
               valueColor: AlwaysStoppedAnimation<Color>(
-                isAchieved ? const Color(0xFF10B981) : const Color(0xFF2563EB),
+                isAchieved ? const Color(0xFF10B981) : AppColors.primary,
               ),
               minHeight: 6,
             ),
@@ -582,7 +583,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
               icon: const Icon(Icons.add_shopping_cart_rounded, size: 15),
               label: const Text("Log Progress for this Target", style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
               style: OutlinedButton.styleFrom(
-                foregroundColor: const Color(0xFF2563EB),
+                foregroundColor: AppColors.primary,
                 side: const BorderSide(color: Color(0xFFDBEAFE)),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
@@ -648,7 +649,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
               child: LinearProgressIndicator(
                 value: progress,
                 backgroundColor: const Color(0xFFE2E8F0),
-                valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF2563EB)),
+                valueColor: const AlwaysStoppedAnimation<Color>(AppColors.primary),
                 minHeight: 5,
               ),
             ),
@@ -681,8 +682,8 @@ class _TargetsScreenState extends State<TargetsScreen> {
           subtitle: "Gross value from all sales submissions",
           value: _formatCurrency(stats.totalSalesLogged),
           icon: Iconsax.dollar_circle,
-          color: const Color(0xFF2563EB),
-          bgColor: const Color(0xFFEFF6FF),
+          color: AppColors.primary,
+          bgColor: AppColors.primaryLight,
         ),
         _buildStatTile(
           title: "Total Units Delivered",
@@ -815,7 +816,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
       label: Text(label),
       selected: isSelected,
       onSelected: (_) => controller.setLogStatusFilter(key),
-      selectedColor: const Color(0xFF2563EB),
+      selectedColor: AppColors.primary,
       backgroundColor: Colors.white,
       labelStyle: TextStyle(
         fontSize: 11.5,
@@ -824,7 +825,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
       ),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        side: BorderSide(color: isSelected ? const Color(0xFF2563EB) : const Color(0xFFE2E8F0)),
+        side: BorderSide(color: isSelected ? AppColors.primary : const Color(0xFFE2E8F0)),
       ),
     );
   }
@@ -890,7 +891,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
               ),
               Text(
                 _formatCurrency(log.totalAmount),
-                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: Color(0xFF2563EB)),
+                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: AppColors.primary),
               ),
             ],
           ),
@@ -1059,7 +1060,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
           const SizedBox(height: 4),
           Text(
             "Qty: ${log.quantity.toInt()} | Unit Price: ${_formatCurrency(log.unitPrice)} | Total: ${_formatCurrency(log.totalAmount)}",
-            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF2563EB)),
+            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.primary),
           ),
           if (log.notes != null) ...[
             const SizedBox(height: 6),
@@ -1203,7 +1204,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
                   if (target != null) ...[
                     Text(
                       "Target: ${target.title}",
-                      style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: Color(0xFF2563EB)),
+                      style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: AppColors.primary),
                     ),
                     const SizedBox(height: 12),
                   ],
@@ -1217,7 +1218,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
                           child: Container(
                             padding: const EdgeInsets.symmetric(vertical: 8),
                             decoration: BoxDecoration(
-                              color: entryType == 'item_wise' ? const Color(0xFF2563EB) : const Color(0xFFF1F5F9),
+                              color: entryType == 'item_wise' ? AppColors.primary : const Color(0xFFF1F5F9),
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Center(
@@ -1240,7 +1241,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
                           child: Container(
                             padding: const EdgeInsets.symmetric(vertical: 8),
                             decoration: BoxDecoration(
-                              color: entryType == 'overall' ? const Color(0xFF2563EB) : const Color(0xFFF1F5F9),
+                              color: entryType == 'overall' ? AppColors.primary : const Color(0xFFF1F5F9),
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Center(
@@ -1348,17 +1349,17 @@ class _TargetsScreenState extends State<TargetsScreen> {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFEFF6FF),
+                      color: AppColors.primaryLight,
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(color: const Color(0xFFDBEAFE)),
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text("Computed Total Amount:", style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: Color(0xFF1E3A8A))),
+                        const Text("Computed Total Amount:", style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.primaryDeep)),
                         Text(
                           _formatCurrency(totalAmount),
-                          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Color(0xFF2563EB)),
+                          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: AppColors.primary),
                         ),
                       ],
                     ),
@@ -1452,7 +1453,7 @@ class _TargetsScreenState extends State<TargetsScreen> {
                         }
                       },
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF2563EB),
+                        backgroundColor: AppColors.primary,
                         foregroundColor: Colors.white,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                         elevation: 0,

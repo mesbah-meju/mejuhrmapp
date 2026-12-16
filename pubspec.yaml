@@ -1,5 +1,5 @@
 name: auth_ui_app
-description: Authentication UI screens only (no Firebase backend).
+description: Perfylo - modern HRM, workforce management and employee performance platform.
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -39,11 +39,8 @@ flutter:
 
   assets:
     - assets/logos/
-    - assets/system/
-    - assets/system/mejuHRM_logo.png
-    - assets/system/mejuHRM_icon.png
-    - assets/images/animations/
-    - assets/images/on_boarding_images/
+    - assets/branding/icons/
+    - assets/branding/logos/
 
   fonts:
     - family: Poppins

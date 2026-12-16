@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:auth_ui_app/common/widgets/app_page_header.dart';
 import 'package:auth_ui_app/services/payroll_service.dart';
 import 'package:auth_ui_app/utils/helpers/helper_functions.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 class ManagerPayrollScreen extends StatefulWidget {
   final VoidCallback? onBack;
@@ -131,14 +132,14 @@ class _ManagerPayrollScreenState extends State<ManagerPayrollScreen> {
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [Color(0xFF1E3A8A), Color(0xFF2563EB)],
+                colors: [AppColors.primaryDeep, AppColors.primary],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
               borderRadius: BorderRadius.circular(16),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFF2563EB).withOpacity(0.3),
+                  color: AppColors.primary.withOpacity(0.3),
                   blurRadius: 10,
                   offset: const Offset(0, 4),
                 ),
@@ -308,7 +309,7 @@ class _ManagerPayrollScreenState extends State<ManagerPayrollScreen> {
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(10),
-                borderSide: const BorderSide(color: Color(0xFF2563EB)),
+                borderSide: const BorderSide(color: AppColors.primary),
               ),
             ),
           ),
@@ -329,7 +330,7 @@ class _ManagerPayrollScreenState extends State<ManagerPayrollScreen> {
         ),
       ),
       selected: isSelected,
-      selectedColor: const Color(0xFF2563EB),
+      selectedColor: AppColors.primary,
       backgroundColor: const Color(0xFFF1F5F9),
       side: BorderSide.none,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
@@ -378,7 +379,7 @@ class _ManagerPayrollScreenState extends State<ManagerPayrollScreen> {
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
-                      color: isDisbursed ? const Color(0xFF15803D) : const Color(0xFF1D4ED8),
+                      color: isDisbursed ? const Color(0xFF15803D) : AppColors.primaryDark,
                     ),
                   ),
                 ),
@@ -486,7 +487,7 @@ class _ManagerPayrollScreenState extends State<ManagerPayrollScreen> {
                           ),
                           Text(
                             format.format(item.netPayable),
-                            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Color(0xFF2563EB)),
+                            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.primary),
                           ),
                         ],
                       ),
@@ -527,7 +528,7 @@ class _ManagerPayrollScreenState extends State<ManagerPayrollScreen> {
                     ),
                     style: ElevatedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 10),
-                      backgroundColor: isDisbursed ? const Color(0xFF059669) : const Color(0xFF2563EB),
+                      backgroundColor: isDisbursed ? const Color(0xFF059669) : AppColors.primary,
                       foregroundColor: Colors.white,
                       elevation: 0,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
@@ -629,9 +630,9 @@ class _ManagerPayrollScreenState extends State<ManagerPayrollScreen> {
                     Container(
                       padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFEFF6FF),
+                        color: AppColors.primaryLight,
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: const Color(0xFFBFDBFE)),
+                        border: Border.all(color: AppColors.primaryMid),
                       ),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -639,7 +640,7 @@ class _ManagerPayrollScreenState extends State<ManagerPayrollScreen> {
                           const Text("Adjusted Net Payable:", style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF1E40AF))),
                           Text(
                             "BDT ${netCalculated.toStringAsFixed(0)}",
-                            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: Color(0xFF2563EB)),
+                            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppColors.primary),
                           ),
                         ],
                       ),
@@ -653,7 +654,7 @@ class _ManagerPayrollScreenState extends State<ManagerPayrollScreen> {
                       min: 0,
                       max: item.totalWorkDays.toDouble(),
                       divisions: item.totalWorkDays,
-                      activeColor: const Color(0xFF2563EB),
+                      activeColor: AppColors.primary,
                       label: "${daysPresent.toInt()} days",
                       onChanged: (val) => setModalState(() => daysPresent = val),
                     ),
@@ -723,7 +724,7 @@ class _ManagerPayrollScreenState extends State<ManagerPayrollScreen> {
                         },
                         style: ElevatedButton.styleFrom(
                           padding: const EdgeInsets.symmetric(vertical: 14),
-                          backgroundColor: const Color(0xFF2563EB),
+                          backgroundColor: AppColors.primary,
                           foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                         ),

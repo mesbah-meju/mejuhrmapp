@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
 
+import 'package:auth_ui_app/core/branding/branding.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
+
 enum HrmSlideType { salesPerformance, targetsProgress, commissionGrowth }
 
 class OnBoardingPage extends StatelessWidget {
@@ -87,8 +90,8 @@ class OnBoardingPage extends StatelessWidget {
               shape: BoxShape.circle,
               gradient: RadialGradient(
                 colors: [
-                  const Color(0xFFD1FAE5).withValues(alpha: 0.8),
-                  const Color(0xFFECFDF5).withValues(alpha: 0.2),
+                  AppColors.primaryMid.withValues(alpha: 0.8),
+                  AppColors.primaryLight.withValues(alpha: 0.2),
                   Colors.transparent,
                 ],
                 stops: const [0.0, 0.65, 1.0],
@@ -106,7 +109,7 @@ class OnBoardingPage extends StatelessWidget {
               border: Border.all(color: const Color(0xFFE2E8F0)),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFF059669).withValues(alpha: 0.08),
+                  color: AppColors.primary.withValues(alpha: 0.08),
                   blurRadius: 20,
                   offset: const Offset(0, 10),
                 ),
@@ -122,10 +125,10 @@ class OnBoardingPage extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFECFDF5),
+                        color: AppColors.primaryLight,
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: const Icon(Icons.bar_chart_rounded, color: Color(0xFF059669), size: 20),
+                      child: const Icon(Icons.bar_chart_rounded, color: AppColors.primary, size: 20),
                     ),
                     const SizedBox(width: 10),
                     const Expanded(
@@ -141,15 +144,15 @@ class OnBoardingPage extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFDCFCE7),
+                        color: BrandColors.primaryLight,
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: const Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.arrow_upward_rounded, size: 11, color: Color(0xFF059669)),
+                          Icon(Icons.arrow_upward_rounded, size: 11, color: AppColors.primary),
                           SizedBox(width: 2),
-                          Text("18%", style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, color: Color(0xFF059669))),
+                          Text("18%", style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, color: AppColors.primary)),
                         ],
                       ),
                     ),
@@ -181,13 +184,13 @@ class OnBoardingPage extends StatelessWidget {
                 border: Border.all(color: const Color(0xFFE2E8F0)),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF059669).withValues(alpha: 0.12),
+                    color: AppColors.primary.withValues(alpha: 0.12),
                     blurRadius: 14,
                     offset: const Offset(0, 6),
                   ),
                 ],
               ),
-              child: const Icon(Icons.trending_up_rounded, color: Color(0xFF059669), size: 22),
+              child: const Icon(Icons.trending_up_rounded, color: AppColors.primary, size: 22),
             ),
           ),
         ],
@@ -213,8 +216,8 @@ class OnBoardingPage extends StatelessWidget {
               shape: BoxShape.circle,
               gradient: RadialGradient(
                 colors: [
-                  const Color(0xFFD1FAE5).withValues(alpha: 0.8),
-                  const Color(0xFFECFDF5).withValues(alpha: 0.2),
+                  AppColors.primaryMid.withValues(alpha: 0.8),
+                  AppColors.primaryLight.withValues(alpha: 0.2),
                   Colors.transparent,
                 ],
                 stops: const [0.0, 0.65, 1.0],
@@ -231,7 +234,7 @@ class OnBoardingPage extends StatelessWidget {
               color: Colors.white,
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFF059669).withValues(alpha: 0.15),
+                  color: AppColors.primary.withValues(alpha: 0.15),
                   blurRadius: 24,
                   offset: const Offset(0, 8),
                 ),
@@ -263,7 +266,7 @@ class OnBoardingPage extends StatelessWidget {
               child: const Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(Iconsax.radar, size: 18, color: Color(0xFF059669)),
+                  Icon(Iconsax.radar, size: 18, color: AppColors.primary),
                   SizedBox(height: 6),
                   Text("Target", style: TextStyle(fontSize: 10, color: Color(0xFF64748B), fontWeight: FontWeight.w500)),
                   Text("80%", style: TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: Color(0xFF0F172A))),
@@ -295,7 +298,7 @@ class OnBoardingPage extends StatelessWidget {
                   Container(
                     padding: const EdgeInsets.all(4),
                     decoration: const BoxDecoration(
-                      color: Color(0xFF059669),
+                      color: AppColors.primary,
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(Icons.check, size: 14, color: Colors.white),
@@ -353,7 +356,7 @@ class OnBoardingPage extends StatelessWidget {
                 border: Border.all(color: const Color(0xFFE2E8F0)),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF059669).withValues(alpha: 0.1),
+                    color: AppColors.primary.withValues(alpha: 0.1),
                     blurRadius: 20,
                     offset: const Offset(0, 8),
                   ),
@@ -370,25 +373,25 @@ class OnBoardingPage extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.all(6),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFECFDF5),
+                          color: AppColors.primaryLight,
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: const Icon(Icons.groups_rounded, size: 16, color: Color(0xFF059669)),
+                        child: const Icon(Icons.groups_rounded, size: 16, color: AppColors.primary),
                       ),
                     ],
                   ),
                   const SizedBox(height: 12),
 
                   // Leaderboard Item 1
-                  _buildLeaderboardRow("1", "Rahim", "৳ 48,200", 0.9, const Color(0xFF059669)),
+                  _buildLeaderboardRow("1", "Rahim", "৳ 48,200", 0.9, AppColors.primary),
                   const SizedBox(height: 10),
 
                   // Leaderboard Item 2
-                  _buildLeaderboardRow("2", "Tanvir", "৳ 36,400", 0.7, const Color(0xFF10B981)),
+                  _buildLeaderboardRow("2", "Tanvir", "৳ 36,400", 0.7, BrandColors.primaryBright),
                   const SizedBox(height: 10),
 
                   // Leaderboard Item 3
-                  _buildLeaderboardRow("3", "Nishat", "৳ 28,600", 0.55, const Color(0xFF34D399)),
+                  _buildLeaderboardRow("3", "Nishat", "৳ 28,600", 0.55, BrandColors.accent),
                 ],
               ),
             ),
@@ -408,10 +411,10 @@ class OnBoardingPage extends StatelessWidget {
         const SizedBox(width: 8),
         CircleAvatar(
           radius: 11,
-          backgroundColor: const Color(0xFFEFF6FF),
+          backgroundColor: AppColors.primaryLight,
           child: Text(
             name[0],
-            style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Color(0xFF2563EB)),
+            style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.primary),
           ),
         ),
         const SizedBox(width: 8),
@@ -479,8 +482,8 @@ class _SalesChartPainter extends CustomPainter {
     final fillPaint = Paint()
       ..shader = LinearGradient(
         colors: [
-          const Color(0xFF10B981).withValues(alpha: 0.25),
-          const Color(0xFF34D399).withValues(alpha: 0.02),
+          BrandColors.primaryBright.withValues(alpha: 0.25),
+          BrandColors.accent.withValues(alpha: 0.02),
         ],
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
@@ -495,7 +498,7 @@ class _SalesChartPainter extends CustomPainter {
     linePath.quadraticBezierTo(width * 0.75, height * 0.35, width, height * 0.15);
 
     final linePaint = Paint()
-      ..color = const Color(0xFF059669)
+      ..color = AppColors.primary
       ..strokeWidth = 3.2
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
@@ -503,7 +506,7 @@ class _SalesChartPainter extends CustomPainter {
 
     // Indicator node dot at top right
     final dotPoint = Offset(width, height * 0.15);
-    canvas.drawCircle(dotPoint, 4.5, Paint()..color = const Color(0xFF059669));
+    canvas.drawCircle(dotPoint, 4.5, Paint()..color = AppColors.primary);
     canvas.drawCircle(dotPoint, 4.5, Paint()..color = Colors.white..strokeWidth = 2..style = PaintingStyle.stroke);
   }
 
@@ -518,11 +521,11 @@ class _DartboardPainter extends CustomPainter {
     final radius = size.width / 2;
 
     final rings = [
-      {'r': radius * 0.95, 'color': const Color(0xFF059669)},
+      {'r': radius * 0.95, 'color': AppColors.primary},
       {'r': radius * 0.72, 'color': Colors.white},
-      {'r': radius * 0.50, 'color': const Color(0xFF10B981)},
+      {'r': radius * 0.50, 'color': BrandColors.primaryBright},
       {'r': radius * 0.28, 'color': Colors.white},
-      {'r': radius * 0.12, 'color': const Color(0xFF047857)},
+      {'r': radius * 0.12, 'color': BrandColors.primaryDark},
     ];
 
     for (var ring in rings) {
@@ -534,7 +537,7 @@ class _DartboardPainter extends CustomPainter {
 
     // Dart hitting bullseye
     final dartPaint = Paint()
-      ..color = const Color(0xFF065F46)
+      ..color = BrandColors.primaryDeep
       ..strokeWidth = 3.5
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
@@ -545,7 +548,7 @@ class _DartboardPainter extends CustomPainter {
 
     // Dart Flights
     final flightPaint = Paint()
-      ..color = const Color(0xFF059669)
+      ..color = AppColors.primary
       ..style = PaintingStyle.fill;
 
     final flightPath = Path();
@@ -583,8 +586,8 @@ class _GrowthColumnsPainter extends CustomPainter {
       final colPaint = Paint()
         ..shader = LinearGradient(
           colors: [
-            const Color(0xFF34D399).withValues(alpha: 0.7),
-            const Color(0xFF6EE7B7).withValues(alpha: 0.2),
+            BrandColors.accent.withValues(alpha: 0.7),
+            BrandColors.accent.withValues(alpha: 0.2),
           ],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
@@ -595,7 +598,7 @@ class _GrowthColumnsPainter extends CustomPainter {
 
     // Upward trend line
     final trendPaint = Paint()
-      ..color = const Color(0xFF059669)
+      ..color = AppColors.primary
       ..strokeWidth = 2.5
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round;
@@ -606,7 +609,7 @@ class _GrowthColumnsPainter extends CustomPainter {
     canvas.drawPath(trendPath, trendPaint);
 
     final node = Offset(width * 0.95, height * 0.15);
-    canvas.drawCircle(node, 4.5, Paint()..color = const Color(0xFF059669));
+    canvas.drawCircle(node, 4.5, Paint()..color = AppColors.primary);
     canvas.drawCircle(node, 4.5, Paint()..color = Colors.white..strokeWidth = 2..style = PaintingStyle.stroke);
   }
 

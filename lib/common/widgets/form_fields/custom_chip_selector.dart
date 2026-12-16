@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 class ChipItem<T> {
   final String label;
@@ -35,7 +36,7 @@ class CustomChipSelector<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final effectiveActiveColor = activeColor ?? const Color(0xFF2563EB);
+    final effectiveActiveColor = activeColor ?? AppColors.primary;
 
     final chipWidgets = items.map((item) {
       final isSelected = item.value == selectedValue;
@@ -154,7 +155,7 @@ class CustomMultiChipSelector<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final effectiveActiveColor = activeColor ?? const Color(0xFF2563EB);
+    final effectiveActiveColor = activeColor ?? AppColors.primary;
 
     final chipWidgets = items.map((item) {
       final isSelected = selectedValues.contains(item.value);

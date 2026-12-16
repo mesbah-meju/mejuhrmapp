@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:auth_ui_app/common/widgets/app_page_header.dart';
 import 'package:auth_ui_app/services/timeline_service.dart';
 import 'package:auth_ui_app/utils/helpers/helper_functions.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 class TimelineScreen extends StatefulWidget {
   final VoidCallback? onBack;
@@ -94,7 +95,7 @@ class _TimelineScreenState extends State<TimelineScreen> {
                   ),
                 ),
                 selected: isSelected,
-                selectedColor: const Color(0xFF2563EB),
+                selectedColor: AppColors.primary,
                 backgroundColor: const Color(0xFFF1F5F9),
                 onSelected: (val) {
                   setState(() => _selectedFilter = filter);

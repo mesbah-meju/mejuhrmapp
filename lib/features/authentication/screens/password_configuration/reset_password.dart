@@ -4,10 +4,8 @@ import 'package:get/get.dart';
 
 import 'package:auth_ui_app/common/widgets/appbar/appbar.dart';
 import 'package:auth_ui_app/features/authentication/controllers/forget_password_controller.dart';
-import 'package:auth_ui_app/utils/constants/image_strings.dart';
-import 'package:auth_ui_app/utils/constants/sizes.dart';
-import 'package:auth_ui_app/utils/helpers/helper_functions.dart';
 import '../login/login.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 class ResetPasswordScreen extends StatelessWidget {
   const ResetPasswordScreen({
@@ -51,26 +49,22 @@ class ResetPasswordScreen extends StatelessWidget {
                   width: 100,
                   height: 100,
                   decoration: BoxDecoration(
-                    color: const Color(0xFFECFDF5),
+                    color: AppColors.primaryLight,
                     shape: BoxShape.circle,
-                    border: Border.all(color: const Color(0xFFA7F3D0), width: 2),
+                    border: Border.all(color: AppColors.primaryMid, width: 2),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xFF059669).withValues(alpha: 0.12),
+                        color: AppColors.primary.withValues(alpha: 0.12),
                         blurRadius: 14,
                         offset: const Offset(0, 4),
                       ),
                     ],
                   ),
-                  child: Center(
-                    child: Image.asset(
-                      TImages.deliveredEmailIllustration,
-                      width: THelperFunctions.screenWidth() * 0.4,
-                      errorBuilder: (_, __, ___) => const Icon(
-                        Icons.mark_email_read_rounded,
-                        size: 48,
-                        color: Color(0xFF059669),
-                      ),
+                  child: const Center(
+                    child: Icon(
+                      Icons.mark_email_read_rounded,
+                      size: 48,
+                      color: AppColors.primary,
                     ),
                   ),
                 ),
@@ -100,7 +94,7 @@ class ResetPasswordScreen extends StatelessWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.email_outlined, size: 15, color: Color(0xFF059669)),
+                      const Icon(Icons.email_outlined, size: 15, color: AppColors.primary),
                       const SizedBox(width: 8),
                       Text(
                         email,
@@ -114,7 +108,7 @@ class ResetPasswordScreen extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF059669),
+                          color: AppColors.primary,
                           borderRadius: BorderRadius.circular(6),
                         ),
                         child: Text(
@@ -146,7 +140,7 @@ class ResetPasswordScreen extends StatelessWidget {
                   height: 48,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF059669),
+                      backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
                       elevation: 0,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
@@ -169,14 +163,14 @@ class ResetPasswordScreen extends StatelessWidget {
                         icon: Icon(
                           Icons.refresh_rounded,
                           size: 16,
-                          color: isCanResend ? const Color(0xFF059669) : const Color(0xFF94A3B8),
+                          color: isCanResend ? AppColors.primary : const Color(0xFF94A3B8),
                         ),
                         label: Text(
                           isCanResend ? "Resend Reset Link" : "Resend Link in ${seconds}s",
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.bold,
-                            color: isCanResend ? const Color(0xFF059669) : const Color(0xFF94A3B8),
+                            color: isCanResend ? AppColors.primary : const Color(0xFF94A3B8),
                           ),
                         ),
                       ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'package:auth_ui_app/core/branding/branding.dart';
 import 'package:auth_ui_app/features/authentication/screens/login/login.dart';
 import 'package:auth_ui_app/features/hrm/screens/common/devices_sessions_screen.dart';
 import 'package:auth_ui_app/features/hrm/screens/common/notifications_screen.dart';
@@ -9,6 +10,7 @@ import 'package:auth_ui_app/features/hrm/screens/staff/staff_approvals_screen.da
 import 'package:auth_ui_app/features/hrm/screens/staff/staff_timeline_screen.dart';
 import 'package:auth_ui_app/services/auth_service.dart';
 import 'package:auth_ui_app/utils/helpers/helper_functions.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 class MeScreen extends StatefulWidget {
   final VoidCallback? onBackToDashboard;
@@ -165,7 +167,7 @@ class _MeScreenState extends State<MeScreen> {
                     THelperFunctions.showSnackBar("Profile updated successfully!");
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF2563EB),
+                    backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   ),
@@ -345,7 +347,7 @@ class _MeScreenState extends State<MeScreen> {
           Switch(
             value: value,
             onChanged: onChanged,
-            activeColor: const Color(0xFF2563EB),
+            activeColor: AppColors.primary,
           ),
         ],
       ),
@@ -399,7 +401,7 @@ class _MeScreenState extends State<MeScreen> {
       textConfirm: "Update Password",
       textCancel: "Cancel",
       confirmTextColor: Colors.white,
-      buttonColor: const Color(0xFF2563EB),
+      buttonColor: AppColors.primary,
       onConfirm: () {
         if (newPass.text.trim().isEmpty || newPass.text != confPass.text) {
           THelperFunctions.showSnackBar("Passwords do not match or are empty.");
@@ -427,33 +429,12 @@ class _MeScreenState extends State<MeScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // Logo
-              Container(
-                width: 60,
-                height: 60,
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF2563EB), Color(0xFF1D4ED8)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  borderRadius: BorderRadius.circular(16),
-                  boxShadow: [
-                    BoxShadow(
-                      color: const Color(0xFF2563EB).withValues(alpha: 0.25),
-                      blurRadius: 10,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: const Center(
-                  child: Icon(Icons.hub_rounded, color: Colors.white, size: 32),
-                ),
-              ),
+              // Brand logo (this sheet has a fixed white surface)
+              const BrandLogo.vertical(size: BrandLogoSize.lg, tone: BrandTone.light),
               const SizedBox(height: 12),
               const Text(
-                "Employee Performance & HRM",
-                style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: Color(0xFF0F172A)),
+                AppBrand.tagline,
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Color(0xFF0F172A)),
               ),
               const Text(
                 "Version 1.0.0 (Build 100)",
@@ -478,41 +459,41 @@ class _MeScreenState extends State<MeScreen> {
               Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFEFF6FF),
+                  color: AppColors.primaryLight,
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: const Color(0xFFBFDBFE)),
+                  border: Border.all(color: AppColors.primaryMid),
                 ),
                 child: Column(
                   children: const [
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text("Provided by", style: TextStyle(fontSize: 11, color: Color(0xFF1E3A8A), fontWeight: FontWeight.bold)),
-                        Text("meju HRM Systems Ltd.", style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: Color(0xFF1E3A8A))),
+                        Text("Provided by", style: TextStyle(fontSize: 11, color: AppColors.primaryDeep, fontWeight: FontWeight.bold)),
+                        Text(AppBrand.name, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: AppColors.primaryDeep)),
                       ],
                     ),
                     SizedBox(height: 6),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text("Support Email", style: TextStyle(fontSize: 11, color: Color(0xFF1E3A8A))),
-                        Text("support@mejumobile.com", style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: Color(0xFF2563EB))),
+                        Text("Support Email", style: TextStyle(fontSize: 11, color: AppColors.primaryDeep)),
+                        Text("support@mejumobile.com", style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: AppColors.primary)),
                       ],
                     ),
                     SizedBox(height: 6),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text("Website", style: TextStyle(fontSize: 11, color: Color(0xFF1E3A8A))),
-                        Text("https://hrm.mesbahuddin.info", style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: Color(0xFF2563EB))),
+                        Text("Website", style: TextStyle(fontSize: 11, color: AppColors.primaryDeep)),
+                        Text("https://hrm.mesbahuddin.info", style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: AppColors.primary)),
                       ],
                     ),
                     SizedBox(height: 6),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text("Last Updated", style: TextStyle(fontSize: 11, color: Color(0xFF1E3A8A))),
-                        Text("28 Sep 2026", style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: Color(0xFF1E3A8A))),
+                        Text("Last Updated", style: TextStyle(fontSize: 11, color: AppColors.primaryDeep)),
+                        Text("28 Sep 2026", style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: AppColors.primaryDeep)),
                       ],
                     ),
                   ],
@@ -520,7 +501,7 @@ class _MeScreenState extends State<MeScreen> {
               ),
               const SizedBox(height: 16),
               const Text(
-                "© 2026 mejuHRM Systems. All rights reserved.",
+                AppBrand.copyright,
                 style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8)),
               ),
               const SizedBox(height: 10),
@@ -558,11 +539,11 @@ class _MeScreenState extends State<MeScreen> {
               _buildSectionCard(
                 title: "Enterprise Operations",
                 icon: Icons.auto_awesome_rounded,
-                iconColor: const Color(0xFF2563EB),
+                iconColor: AppColors.primary,
                 items: [
                   _buildSectionItem(
                     icon: Icons.timeline_rounded,
-                    iconColor: const Color(0xFF2563EB),
+                    iconColor: AppColors.primary,
                     title: "Activity Timeline",
                     subtitle: "Event-based daily work history",
                     onTap: () => Get.to(() => const TimelineScreen()),
@@ -604,11 +585,11 @@ class _MeScreenState extends State<MeScreen> {
               _buildSectionCard(
                 title: "My Profile",
                 icon: Icons.person_outline_rounded,
-                iconColor: const Color(0xFF2563EB),
+                iconColor: AppColors.primary,
                 items: [
                   _buildSectionItem(
                     icon: Icons.badge_outlined,
-                    iconColor: const Color(0xFF2563EB),
+                    iconColor: AppColors.primary,
                     title: "Personal Information",
                     subtitle: "Name, DOB, gender & address",
                     onTap: () => _showInfoSheet(
@@ -681,7 +662,7 @@ class _MeScreenState extends State<MeScreen> {
                 items: [
                   _buildSectionItem(
                     icon: Icons.notifications_none_rounded,
-                    iconColor: const Color(0xFF2563EB),
+                    iconColor: AppColors.primary,
                     title: "Notifications",
                     subtitle: "Task, attendance & target reminders",
                     onTap: _showNotificationPreferencesSheet,
@@ -758,7 +739,7 @@ class _MeScreenState extends State<MeScreen> {
                 items: [
                   _buildSectionItem(
                     icon: Icons.lock_outline_rounded,
-                    iconColor: const Color(0xFF2563EB),
+                    iconColor: AppColors.primary,
                     title: "Change Password",
                     subtitle: "Update account authentication key",
                     onTap: _showChangePasswordDialog,
@@ -803,7 +784,7 @@ class _MeScreenState extends State<MeScreen> {
                 items: [
                   _buildSectionItem(
                     icon: Icons.support_agent_rounded,
-                    iconColor: const Color(0xFF2563EB),
+                    iconColor: AppColors.primary,
                     title: "Help & Support",
                     subtitle: "HR helpdesk & user guide",
                     onTap: () => THelperFunctions.showSnackBar("Support Desk: support@mejumobile.com"),
@@ -828,7 +809,7 @@ class _MeScreenState extends State<MeScreen> {
                         textConfirm: "Submit",
                         textCancel: "Cancel",
                         confirmTextColor: Colors.white,
-                        buttonColor: const Color(0xFF2563EB),
+                        buttonColor: AppColors.primary,
                         onConfirm: () {
                           Get.back();
                           THelperFunctions.showSnackBar("Feedback submitted to IT support!");
@@ -845,9 +826,9 @@ class _MeScreenState extends State<MeScreen> {
                   ),
                   _buildSectionItem(
                     icon: Icons.info_outline_rounded,
-                    iconColor: const Color(0xFF2563EB),
+                    iconColor: AppColors.primary,
                     title: "About",
-                    subtitle: "Version 1.0.0 • meju HRM",
+                    subtitle: "Version 1.0.0 • ${AppBrand.name}",
                     isLast: true,
                     onTap: _showAboutDialog,
                   ),
@@ -885,7 +866,7 @@ class _MeScreenState extends State<MeScreen> {
               // Version Footer
               const Center(
                 child: Text(
-                  "meju HRM Mobile • Version 1.0.0 (Build 100)",
+                  "${AppBrand.name} Mobile • Version 1.0.0 (Build 100)",
                   style: TextStyle(fontSize: 11, color: Color(0xFF94A3B8), fontWeight: FontWeight.w500),
                 ),
               ),
@@ -927,7 +908,7 @@ class _MeScreenState extends State<MeScreen> {
                     height: 58,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      border: Border.all(color: const Color(0xFF2563EB), width: 2),
+                      border: Border.all(color: AppColors.primary, width: 2),
                     ),
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(29),
@@ -936,7 +917,7 @@ class _MeScreenState extends State<MeScreen> {
                         fit: BoxFit.cover,
                         errorBuilder: (context, error, stackTrace) {
                           return Container(
-                            color: const Color(0xFF2563EB),
+                            color: AppColors.primary,
                             child: const Center(
                               child: Text(
                                 "RS",
@@ -982,7 +963,7 @@ class _MeScreenState extends State<MeScreen> {
                     const SizedBox(height: 2),
                     Text(
                       _designation,
-                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: Color(0xFF2563EB)),
+                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.primary),
                     ),
                     Text(
                       _department,
@@ -1001,17 +982,17 @@ class _MeScreenState extends State<MeScreen> {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFEFF6FF),
+                    color: AppColors.primaryLight,
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: const Color(0xFFBFDBFE)),
+                    border: Border.all(color: AppColors.primaryMid),
                   ),
                   child: const Row(
                     children: [
-                      Icon(Icons.edit_outlined, size: 13, color: Color(0xFF2563EB)),
+                      Icon(Icons.edit_outlined, size: 13, color: AppColors.primary),
                       SizedBox(width: 4),
                       Text(
                         "Edit",
-                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Color(0xFF2563EB)),
+                        style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: AppColors.primary),
                       ),
                     ],
                   ),
@@ -1099,8 +1080,8 @@ class _MeScreenState extends State<MeScreen> {
               Expanded(
                 child: _buildSummaryMetricTile(
                   icon: Icons.check_circle_outline_rounded,
-                  iconColor: const Color(0xFF2563EB),
-                  iconBg: const Color(0xFFEFF6FF),
+                  iconColor: AppColors.primary,
+                  iconBg: AppColors.primaryLight,
                   title: "Tasks",
                   value: "42 / 48",
                   subtitle: "Completed",

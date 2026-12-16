@@ -7,6 +7,7 @@ import 'package:auth_ui_app/common/widgets/app_page_header.dart';
 import 'package:auth_ui_app/common/widgets/form_fields/form_fields.dart';
 import 'package:auth_ui_app/features/hrm/controllers/controllers.dart';
 import 'package:auth_ui_app/features/hrm/models/manager_models.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 class ManagerApprovalsScreen extends StatefulWidget {
   final VoidCallback? onBack;
@@ -41,7 +42,7 @@ class _ManagerApprovalsScreenState extends State<ManagerApprovalsScreen> with Si
       backgroundColor: const Color(0xFFF8FAFC),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _showCreateLeaveModal(context),
-        backgroundColor: const Color(0xFF2563EB),
+        backgroundColor: AppColors.primary,
         icon: const Icon(Icons.add_rounded, color: Colors.white),
         label: const Text("Create Leave", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
       ),
@@ -104,7 +105,7 @@ class _ManagerApprovalsScreenState extends State<ManagerApprovalsScreen> with Si
         return const Center(
           child: Padding(
             padding: EdgeInsets.all(40),
-            child: CircularProgressIndicator(color: Color(0xFF2563EB)),
+            child: CircularProgressIndicator(color: AppColors.primary),
           ),
         );
       }
@@ -132,7 +133,7 @@ class _ManagerApprovalsScreenState extends State<ManagerApprovalsScreen> with Si
 
       return RefreshIndicator(
         onRefresh: () => controller.fetchLeaves(),
-        color: const Color(0xFF2563EB),
+        color: AppColors.primary,
         child: ListView.separated(
           physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 90),
@@ -190,10 +191,10 @@ class _ManagerApprovalsScreenState extends State<ManagerApprovalsScreen> with Si
                 children: [
                   CircleAvatar(
                     radius: 18,
-                    backgroundColor: const Color(0xFFEFF6FF),
+                    backgroundColor: AppColors.primaryLight,
                     child: Text(
                       item.employeeName != null && item.employeeName!.isNotEmpty ? item.employeeName![0] : 'S',
-                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: Color(0xFF2563EB)),
+                      style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: AppColors.primary),
                     ),
                   ),
                   const SizedBox(width: 10),
@@ -203,7 +204,7 @@ class _ManagerApprovalsScreenState extends State<ManagerApprovalsScreen> with Si
                       Text(item.employeeName ?? 'Staff', style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold)),
                       Text(
                         item.leaveTypeName ?? 'Leave Request',
-                        style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w500, color: Color(0xFF2563EB)),
+                        style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w500, color: AppColors.primary),
                       ),
                     ],
                   ),
@@ -509,7 +510,7 @@ class _ManagerApprovalsScreenState extends State<ManagerApprovalsScreen> with Si
                       height: 48,
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF2563EB),
+                          backgroundColor: AppColors.primary,
                           foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                         ),

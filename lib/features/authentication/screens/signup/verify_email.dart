@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 
 import 'package:auth_ui_app/common/widgets/appbar/appbar.dart';
 import 'package:auth_ui_app/common/widgets/success_screen/success_screen.dart';
-import 'package:auth_ui_app/utils/constants/image_strings.dart';
+import 'package:auth_ui_app/core/branding/branding.dart';
 import 'package:auth_ui_app/utils/constants/sizes.dart';
 import 'package:auth_ui_app/utils/constants/text_strings.dart';
 import 'package:auth_ui_app/utils/helpers/helper_functions.dart';
@@ -31,9 +31,11 @@ class VerifyEmailScreen extends StatelessWidget {
           padding: const EdgeInsets.all(TSizes.defaultSpace),
           child: Column(
             children: [
-              Image(
-                image: const AssetImage(TImages.deliveredEmailIllustration),
-                width: THelperFunctions.screenWidth() * 0.6,
+              Container(
+                width: 112,
+                height: 112,
+                decoration: const BoxDecoration(color: BrandColors.primaryLight, shape: BoxShape.circle),
+                child: const Icon(Icons.mark_email_read_rounded, size: 56, color: BrandColors.primary),
               ),
               const SizedBox(height: TSizes.spaceBtwSections),
               Text(TTexts.confirmEmail, style: Theme.of(context).textTheme.headlineMedium, textAlign: TextAlign.center),
@@ -47,7 +49,6 @@ class VerifyEmailScreen extends StatelessWidget {
                 child: ElevatedButton(
                   onPressed: () => Get.to(
                     () => SuccessScreen(
-                      image: TImages.successfullyRegisterAnimation,
                       title: TTexts.yourAccountCreatedTitle,
                       subTitle: TTexts.yourAccountCreatedSubTitle,
                       onPressed: () => Get.offAll(() => const LoginScreen()),

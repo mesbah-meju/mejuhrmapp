@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import 'package:auth_ui_app/common/widgets/app_page_header.dart';
 import 'package:auth_ui_app/services/auth_service.dart';
 import 'package:auth_ui_app/utils/helpers/helper_functions.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 class DevicesSessionsScreen extends StatefulWidget {
   const DevicesSessionsScreen({super.key});
@@ -58,13 +59,13 @@ class _DevicesSessionsScreenState extends State<DevicesSessionsScreen> {
             Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: const Color(0xFFEFF6FF),
+                color: AppColors.primaryLight,
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: const Color(0xFFBFDBFE)),
+                border: Border.all(color: AppColors.primaryMid),
               ),
               child: Row(
                 children: [
-                  const Icon(Iconsax.shield_tick, color: Color(0xFF2563EB), size: 22),
+                  const Icon(Iconsax.shield_tick, color: AppColors.primary, size: 22),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
@@ -152,12 +153,12 @@ class _DevicesSessionsScreenState extends State<DevicesSessionsScreen> {
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: isCurrent ? const Color(0xFFEFF6FF) : const Color(0xFFF1F5F9),
+              color: isCurrent ? AppColors.primaryLight : const Color(0xFFF1F5F9),
               borderRadius: BorderRadius.circular(10),
             ),
             child: Icon(
               device['platform'].toString().contains('Web') ? Iconsax.monitor : Iconsax.mobile,
-              color: isCurrent ? const Color(0xFF2563EB) : const Color(0xFF64748B),
+              color: isCurrent ? AppColors.primary : const Color(0xFF64748B),
               size: 22,
             ),
           ),

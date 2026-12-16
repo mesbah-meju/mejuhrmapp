@@ -8,6 +8,7 @@ import 'package:auth_ui_app/common/widgets/form_fields/form_fields.dart';
 import 'package:auth_ui_app/features/hrm/controllers/controllers.dart';
 import 'package:auth_ui_app/features/hrm/models/manager_models.dart';
 import 'package:auth_ui_app/features/hrm/models/target_model.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 class ManagerTargetsScreen extends StatefulWidget {
   final VoidCallback? onBack;
@@ -43,7 +44,7 @@ class _ManagerTargetsScreenState extends State<ManagerTargetsScreen> with Single
       backgroundColor: const Color(0xFFF8FAFC),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _showCreateTargetModal(context),
-        backgroundColor: const Color(0xFF2563EB),
+        backgroundColor: AppColors.primary,
         icon: const Icon(Icons.add_chart_rounded, color: Colors.white),
         label: const Text("New Target", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
       ),
@@ -100,7 +101,7 @@ class _ManagerTargetsScreenState extends State<ManagerTargetsScreen> with Single
   Widget _buildSalesLogsTab() {
     return RefreshIndicator(
       onRefresh: () => controller.fetchSalesLogs(),
-      color: const Color(0xFF2563EB),
+      color: AppColors.primary,
       child: Column(
         children: [
           // Filter Chips (Pending, Approved, Rejected)
@@ -121,7 +122,7 @@ class _ManagerTargetsScreenState extends State<ManagerTargetsScreen> with Single
           Expanded(
             child: Obx(() {
               if (controller.isLoadingLogs.value) {
-                return const Center(child: CircularProgressIndicator(color: Color(0xFF2563EB)));
+                return const Center(child: CircularProgressIndicator(color: AppColors.primary));
               }
 
               final logs = controller.salesLogs;
@@ -165,7 +166,7 @@ class _ManagerTargetsScreenState extends State<ManagerTargetsScreen> with Single
         onSelected: (sel) {
           if (sel) controller.updateLogStatusFilter(status);
         },
-        selectedColor: const Color(0xFF2563EB),
+        selectedColor: AppColors.primary,
         labelStyle: TextStyle(
           fontSize: 11,
           fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
@@ -311,7 +312,7 @@ class _ManagerTargetsScreenState extends State<ManagerTargetsScreen> with Single
   Widget _buildTargetsTab() {
     return Obx(() {
       if (controller.isLoadingTargets.value) {
-        return const Center(child: CircularProgressIndicator(color: Color(0xFF2563EB)));
+        return const Center(child: CircularProgressIndicator(color: AppColors.primary));
       }
 
       final targets = controller.targets;
@@ -333,7 +334,7 @@ class _ManagerTargetsScreenState extends State<ManagerTargetsScreen> with Single
 
       return RefreshIndicator(
         onRefresh: () => controller.fetchTargets(),
-        color: const Color(0xFF2563EB),
+        color: AppColors.primary,
         child: ListView.separated(
           physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 90),
@@ -370,14 +371,14 @@ class _ManagerTargetsScreenState extends State<ManagerTargetsScreen> with Single
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(t.title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.bold, color: Color(0xFF0F172A))),
-                    Text("Assigned: ${t.userName ?? 'All Team'}", style: const TextStyle(fontSize: 11, color: Color(0xFF2563EB))),
+                    Text("Assigned: ${t.userName ?? 'All Team'}", style: const TextStyle(fontSize: 11, color: AppColors.primary)),
                   ],
                 ),
               ),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                decoration: BoxDecoration(color: const Color(0xFFEFF6FF), borderRadius: BorderRadius.circular(6)),
-                child: Text(t.periodType.capitalizeFirst ?? 'Monthly', style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Color(0xFF2563EB))),
+                decoration: BoxDecoration(color: AppColors.primaryLight, borderRadius: BorderRadius.circular(6)),
+                child: Text(t.periodType.capitalizeFirst ?? 'Monthly', style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.primary)),
               ),
             ],
           ),
@@ -412,8 +413,8 @@ class _ManagerTargetsScreenState extends State<ManagerTargetsScreen> with Single
                 children: [
                   TextButton.icon(
                     style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2), minimumSize: Size.zero),
-                    icon: const Icon(Iconsax.edit_2, size: 14, color: Color(0xFF2563EB)),
-                    label: const Text("Edit", style: TextStyle(fontSize: 11, color: Color(0xFF2563EB))),
+                    icon: const Icon(Iconsax.edit_2, size: 14, color: AppColors.primary),
+                    label: const Text("Edit", style: TextStyle(fontSize: 11, color: AppColors.primary)),
                     onPressed: () => _showEditTargetModal(context, t),
                   ),
                   const SizedBox(width: 6),
@@ -543,7 +544,7 @@ class _ManagerTargetsScreenState extends State<ManagerTargetsScreen> with Single
                       height: 48,
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF2563EB),
+                          backgroundColor: AppColors.primary,
                           foregroundColor: Colors.white,
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                         ),
@@ -632,7 +633,7 @@ class _ManagerTargetsScreenState extends State<ManagerTargetsScreen> with Single
                       height: 48,
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF2563EB),
+                          backgroundColor: AppColors.primary,
                           foregroundColor: Colors.white,
                         ),
                         onPressed: () async {

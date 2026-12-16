@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:auth_ui_app/utils/constants/app_design_system.dart' show AppColors;
 
 enum CustomButtonVariant {
   primary,
@@ -84,7 +85,7 @@ class CustomButton extends StatelessWidget {
 
     switch (variant) {
       case CustomButtonVariant.primary:
-        bgColor = customColor ?? const Color(0xFF2563EB);
+        bgColor = customColor ?? AppColors.primary;
         textColor = customTextColor ?? Colors.white;
         break;
       case CustomButtonVariant.secondary:
@@ -93,7 +94,7 @@ class CustomButton extends StatelessWidget {
         break;
       case CustomButtonVariant.outlined:
         bgColor = Colors.transparent;
-        textColor = customTextColor ?? (customColor ?? const Color(0xFF2563EB));
+        textColor = customTextColor ?? (customColor ?? AppColors.primary);
         borderSide = BorderSide(
           color: customColor ?? const Color(0xFFCBD5E1),
           width: 1.5,
@@ -128,7 +129,7 @@ class CustomButton extends StatelessWidget {
           strokeWidth: 2.2,
           valueColor: AlwaysStoppedAnimation<Color>(
             variant == CustomButtonVariant.outlined || variant == CustomButtonVariant.ghost
-                ? (customColor ?? const Color(0xFF2563EB))
+                ? (customColor ?? AppColors.primary)
                 : textColor,
           ),
         ),
