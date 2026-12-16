@@ -1,6 +1,11 @@
 {
+<<<<<<< HEAD
     "name": "Perfylo",
     "short_name": "Perfylo",
+=======
+    "name": "Meju HRM",
+    "short_name": "Meju HRM",
+>>>>>>> aa3503a5de8af2cc5668a2486fafa69d66ea5da4
     "start_url": ".",
     "display": "standalone",
     "background_color": "#FFFFFF",
